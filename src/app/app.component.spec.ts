@@ -14,16 +14,17 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'repare-ai' title`, () => {
+  it(`should have the 'Repare Aí' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('repare-ai');
+    expect(app.title).toEqual('Repare Aí');
   });
 
-  it('should render title', () => {
+  it('should render the registration form and footer', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, repare-ai');
+    expect(compiled.querySelector('app-user-register h1')?.textContent).toContain('Cadastre-se');
+    expect(compiled.querySelector('app-footer footer')).not.toBeNull();
   });
 });
