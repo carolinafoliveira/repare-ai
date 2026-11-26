@@ -1,1 +1,29 @@
-/* You can add global styles to this file, and also import other style files */
+body {
+  background-color: #F0F7FF;
+  color: #172554;
+}
+
+h2, .link {
+  color: #244CDB;
+}
+
+input, select {
+  background-color: #FFFFFF;
+  color: #172554;
+  border-color: #64748B;
+}
+
+button {
+  background-color: #244CDB;
+  color: #FFFFFF;
+}
+
+button:hover {
+  background-color: #1938AF;
+}
+
+footer {
+  background-color: #172554;
+  color: #FFFFFF;
+  border-top: 4px solid #FF801F;
+}
