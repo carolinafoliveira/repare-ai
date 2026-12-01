@@ -1,0 +1,33 @@
+<div class="container py-4">
+  <div class="col-lg-7 offset-lg-2 col-sm-12">
+    <h1 class="text-center">Painel inicial</h1>
+    <h2>Olá, {{ auth.jwtPayload?.name }}!</h2>
+
+    @if (user) {
+      <table class="table table-striped table-bordered">
+        <tbody>
+          <tr>
+            <th scope="row">Nome</th>
+            <td>{{ user.name }}</td>
+          </tr>
+          <tr>
+            <th scope="row">E-mail</th>
+            <td>{{ user.email }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Data de nascimento</th>
+            <td>{{ user.birthDate }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Bairro</th>
+            <td>{{ user.neighborhood }}</td>
+          </tr>
+          <tr>
+            <th scope="row">Perfil</th>
+            <td>{{ user.profile }}</td>
+          </tr>
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

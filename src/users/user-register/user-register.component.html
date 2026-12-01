@@ -1,55 +1,43 @@
 <div class="container">
   <div class="col-lg-6 offset-lg-3 col-sm-12">
 
-    <form #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
+    <form #f="ngForm" autocomplete="off" (ngSubmit)="save()">
       <h1 class="text-center">Cadastre-se</h1>
-
-      @if (successMessage) {
-        <div class="alert alert-success" role="alert">
-          <i class="bi bi-check-circle me-1"></i> {{ successMessage }}
-        </div>
-      }
-
-      @if (errorMessages.length > 0) {
-        <div class="alert alert-danger" role="alert">
-          <ul class="mb-0">
-            @for (message of errorMessages; track message) {
-              <li>{{ message }}</li>
-            }
-          </ul>
-        </div>
-      }
 
       <div class="mb-2">
         <label for="name">Nome completo*</label>
         <input type="text" name="name" id="name" class="form-control"
           [(ngModel)]="user.name" #name="ngModel"
-          [class.is-invalid]="name.invalid && name.touched"
           required minlength="3" maxlength="100">
-        @if (name.invalid && name.touched) {
-          <div class="invalid-feedback">Informe um nome com no mínimo 3 caracteres</div>
-        }
+        <app-message [control]="name" error="required" text="Informe o nome"></app-message>
+        <app-message [control]="name" error="minlength"
+          text="Mínimo de {{ name.errors?.['minlength']?.requiredLength }} caracteres. Você digitou apenas {{ name.errors?.['minlength']?.actualLength }}"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="email">E-mail*</label>
         <input type="email" name="email" id="email" class="form-control"
-          [(ngModel)]="user.email" required maxlength="254">
+          [(ngModel)]="user.email" #email="ngModel" required email maxlength="254">
+        <app-message [control]="email" error="required" text="Informe o e-mail"></app-message>
+        <app-message [control]="email" error="email" text="Informe um e-mail válido"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="password">Senha* (mínimo de 8 caracteres)</label>
         <input type="password" name="password" id="password" class="form-control"
-          [(ngModel)]="user.password" required minlength="8" maxlength="72">
+          [(ngModel)]="user.password" #password="ngModel" required minlength="8" maxlength="72">
+        <app-message [control]="password" error="required" text="Informe a senha"></app-message>
+        <app-message [control]="password" error="minlength"
+          text="Mínimo de {{ password.errors?.['minlength']?.requiredLength }} caracteres. Você digitou apenas {{ password.errors?.['minlength']?.actualLength }}"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="passwordConfirmation">Confirme a senha*</label>
         <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control"
           [(ngModel)]="passwordConfirmation" #confirmation="ngModel"
-          [class.is-invalid]="confirmation.touched && !passwordsMatch()"
           required>
-        @if (confirmation.touched && !passwordsMatch()) {
+        <app-message [control]="confirmation" error="required" text="Confirme a senha"></app-message>
+        @if (confirmation.touched && confirmation.value && !passwordsMatch()) {
           <div class="invalid-feedback">As senhas não conferem</div>
         }
       </div>
@@ -57,35 +45,42 @@
       <div class="mb-2">
         <label for="birthDate">Data de Nascimento*</label>
         <input type="date" name="birthDate" id="birthDate" class="form-control"
-          [(ngModel)]="user.birthDate" required>
+          [(ngModel)]="user.birthDate" #birthDate="ngModel" required>
+        <app-message [control]="birthDate" error="required"
+          text="Informe a data de nascimento"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="gender">Gênero*</label>
         <select name="gender" id="gender" class="form-select"
-          [(ngModel)]="user.gender" required>
+          [(ngModel)]="user.gender" #genderField="ngModel" required>
           <option value="">Selecione</option>
           @for (gender of genders; track gender.value) {
             <option [value]="gender.value">{{ gender.label }}</option>
           }
         </select>
+        <app-message [control]="genderField" error="required"
+          text="Selecione o gênero"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="neighborhood">Bairro*</label>
         <input type="text" name="neighborhood" id="neighborhood" class="form-control"
-          [(ngModel)]="user.neighborhood" required maxlength="100">
+          [(ngModel)]="user.neighborhood" #neighborhood="ngModel" required maxlength="100">
+        <app-message [control]="neighborhood" error="required" text="Informe seu bairro"></app-message>
       </div>
 
       <div class="mb-2">
         <label for="profile">Perfil*</label>
         <select name="profile" id="profile" class="form-select"
-          [(ngModel)]="user.profile" required>
+          [(ngModel)]="user.profile" #profile="ngModel" required>
           <option value="">Selecione</option>
           @for (profile of profiles; track profile.value) {
             <option [value]="profile.value">{{ profile.label }}</option>
           }
         </select>
+        <app-message [control]="profile" error="required"
+          text="Selecione Morador ou Prestador"></app-message>
       </div>
 
       @if (user.profile === 'PRESTADOR') {
@@ -101,7 +96,7 @@
           [disabled]="f.invalid || !passwordsMatch()">Salvar</button>
       </div>
       <div class="mb-2">
-        <button type="button" class="btn btn-secondary" (click)="clear(f)">Cancelar</button>
+        <a routerLink="/login" class="btn btn-secondary link">Cancelar</a>
       </div>
     </form>
 

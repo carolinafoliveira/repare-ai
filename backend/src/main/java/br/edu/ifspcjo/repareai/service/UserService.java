@@ -11,7 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifspcjo.repareai.api.dto.UserRegistrationRequest;
 import br.edu.ifspcjo.repareai.api.dto.UserResponse;
+import br.edu.ifspcjo.repareai.domain.model.Permission;
 import br.edu.ifspcjo.repareai.domain.model.User;
+import br.edu.ifspcjo.repareai.repository.PermissionRepository;
 import br.edu.ifspcjo.repareai.repository.UserRepository;
 import br.edu.ifspcjo.repareai.service.exception.EmailAlreadyRegisteredException;
 import br.edu.ifspcjo.repareai.service.exception.PasswordTooLongException;
@@ -22,10 +24,15 @@ import br.edu.ifspcjo.repareai.service.exception.UserNotFoundException;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PermissionRepository permissionRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public UserService(
+            UserRepository userRepository,
+            PermissionRepository permissionRepository,
+            PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.permissionRepository = permissionRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -49,6 +56,8 @@ public class UserService {
                 request.profile(),
                 normalizeDisplayName(request.displayName()));
 
+        user.setPermissions(List.of(permissionRepository.findById(1L)
+                .orElseThrow(() -> new IllegalStateException("Default user permission is not configured."))));
         return UserResponse.from(userRepository.save(user));
     }
 

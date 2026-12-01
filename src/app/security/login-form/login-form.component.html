@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="col-lg-4 offset-lg-4 col-sm-12">
+    <form #f="ngForm" autocomplete="off" (ngSubmit)="login()">
+      <h1 class="text-center">Entrar no Repare Aí</h1>
+
+      <div class="input-group mb-3">
+        <span class="input-group-text">
+          <i class="bi bi-envelope" aria-hidden="true"></i>
+        </span>
+        <input type="email" name="email" id="email" class="form-control"
+          placeholder="E-mail" aria-label="E-mail" [(ngModel)]="email"
+          #emailField="ngModel" required email>
+        <app-message [control]="emailField" error="required" text="Informe o e-mail"></app-message>
+        <app-message [control]="emailField" error="email" text="Informe um e-mail válido"></app-message>
+      </div>
+
+      <div class="input-group mb-3">
+        <span class="input-group-text">
+          <i class="bi bi-file-lock" aria-hidden="true"></i>
+        </span>
+        <input type="password" name="password" id="password" class="form-control"
+          placeholder="Senha" aria-label="Senha" [(ngModel)]="password" required>
+      </div>
+
+      <div class="mb-3">
+        <button type="submit" class="btn btn-primary" [disabled]="f.invalid">Entrar</button>
+      </div>
+
+      <div class="mb-3">
+        <a routerLink="/users/new" class="btn btn-secondary link">Criar conta</a>
+      </div>
+
+      @if (authService.isAuthenticated) {
+        <div class="mb-3">
+          <button type="button" class="btn btn-outline-secondary" (click)="logout()">Sair</button>
+        </div>
+      }
+    </form>
+  </div>
+</div>

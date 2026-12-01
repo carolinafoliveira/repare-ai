@@ -1,5 +1,11 @@
+@if (auth.isAuthenticated) {
+  <app-navbar></app-navbar>
+}
+
+<app-alert></app-alert>
+
 <main>
-  <app-user-register></app-user-register>
+  <router-outlet></router-outlet>
 </main>
 
 <app-footer></app-footer>

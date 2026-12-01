@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/home">Repare Aí</a>
+
+    <button class="navbar-toggler" type="button" aria-controls="navbarContent"
+      [attr.aria-expanded]="menuExpanded" aria-label="Abrir menu" (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent" [class.show]="menuExpanded">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
+            Painel inicial
+          </a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="navbar-text">{{ auth.jwtPayload?.name }}</span>
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Sair</button>
+      </div>
+    </div>
+  </div>
+</nav>
