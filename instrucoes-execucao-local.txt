@@ -1,0 +1,38 @@
+Como executar o Repare Aí na máquina local
+
+Atualizar ou clonar o repositório, por si só, não inicia a aplicação. É necessário iniciar o banco de dados, a API e o Angular.
+
+1. Banco de dados MySQL
+
+- Inicie o MySQL e confirme que ele está aceitando conexões em localhost:3306.
+- A configuração padrão utiliza o usuário root sem senha.
+- Se as credenciais forem diferentes, configure DB_USERNAME e DB_PASSWORD no terminal antes de iniciar a API.
+- A URL de conexão padrão cria o banco repareai automaticamente, desde que o usuário MySQL tenha permissão.
+- Configuração: backend/src/main/resources/application.properties
+
+2. API Spring Boot
+
+- Abra um terminal na pasta backend.
+- Execute:
+
+  .\mvnw.cmd spring-boot:run
+
+- Na primeira execução, o Flyway deve criar a tabela users.
+- Instruções detalhadas: backend/README.md
+
+3. Aplicação Angular
+
+- Abra outro terminal na raiz do repositório.
+- Instale as dependências:
+
+  npm install
+
+- Inicie a interface:
+
+  npm start
+
+Verificações e limitações
+
+- Os testes da API passaram usando H2 em memória; a conexão real com MySQL ainda precisa ser confirmada na máquina local.
+- A API implementa cadastro e consulta de usuários, mas ainda não implementa login nem autenticação JWT.
+- O Angular espera a API em http://localhost:8080 e roda normalmente em http://localhost:4200.

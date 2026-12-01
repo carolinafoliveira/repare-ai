@@ -21,6 +21,8 @@ O Repara Aí aproximará moradores de Campos do Jordão dos prestadores que ofer
 
 A interface será desenvolvida em **Angular** e se comunicará com uma API em **Spring Boot**. A API usará o token **JWT** para identificar o prestador que cadastrar um serviço ou o morador que registrar uma solicitação.
 
+O backend Spring Boot inicial está em [`backend/`](./backend/README.md). Nesta etapa, ele oferece cadastro e consulta de usuários, validação, migração MySQL com Flyway e senha armazenada com BCrypt. A autenticação JWT e os recursos de serviços/solicitações ainda não estão implementados.
+
 ## Entidades e relacionamentos
 
 | Entidade | O que representa | Dados principais |

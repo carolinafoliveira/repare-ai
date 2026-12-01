@@ -1,46 +1,107 @@
 <div class="container">
   <div class="col-lg-6 offset-lg-3 col-sm-12">
 
-    <form autocomplete="off">
+    <form #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
       <h1 class="text-center">Cadastre-se</h1>
+
+      @if (successMessage) {
+        <div class="alert alert-success" role="alert">
+          <i class="bi bi-check-circle me-1"></i> {{ successMessage }}
+        </div>
+      }
+
+      @if (errorMessages.length > 0) {
+        <div class="alert alert-danger" role="alert">
+          <ul class="mb-0">
+            @for (message of errorMessages; track message) {
+              <li>{{ message }}</li>
+            }
+          </ul>
+        </div>
+      }
 
       <div class="mb-2">
         <label for="name">Nome completo*</label>
-        <input type="text" name="name" id="name" class="form-control">
+        <input type="text" name="name" id="name" class="form-control"
+          [(ngModel)]="user.name" #name="ngModel"
+          [class.is-invalid]="name.invalid && name.touched"
+          required minlength="3" maxlength="100">
+        @if (name.invalid && name.touched) {
+          <div class="invalid-feedback">Informe um nome com no mínimo 3 caracteres</div>
+        }
       </div>
 
       <div class="mb-2">
         <label for="email">E-mail*</label>
-        <input type="email" name="email" id="email" class="form-control">
+        <input type="email" name="email" id="email" class="form-control"
+          [(ngModel)]="user.email" required maxlength="254">
       </div>
 
       <div class="mb-2">
         <label for="password">Senha* (mínimo de 8 caracteres)</label>
-        <input type="password" name="password" id="password" class="form-control">
+        <input type="password" name="password" id="password" class="form-control"
+          [(ngModel)]="user.password" required minlength="8" maxlength="72">
       </div>
 
       <div class="mb-2">
         <label for="passwordConfirmation">Confirme a senha*</label>
-        <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control">
+        <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control"
+          [(ngModel)]="passwordConfirmation" #confirmation="ngModel"
+          [class.is-invalid]="confirmation.touched && !passwordsMatch()"
+          required>
+        @if (confirmation.touched && !passwordsMatch()) {
+          <div class="invalid-feedback">As senhas não conferem</div>
+        }
       </div>
 
       <div class="mb-2">
         <label for="birthDate">Data de Nascimento*</label>
-        <input type="date" name="birthDate" id="birthDate" class="form-control">
+        <input type="date" name="birthDate" id="birthDate" class="form-control"
+          [(ngModel)]="user.birthDate" required>
       </div>
 
       <div class="mb-2">
         <label for="gender">Gênero*</label>
-        <select name="gender" id="gender" class="form-select">
+        <select name="gender" id="gender" class="form-select"
+          [(ngModel)]="user.gender" required>
           <option value="">Selecione</option>
+          @for (gender of genders; track gender.value) {
+            <option [value]="gender.value">{{ gender.label }}</option>
+          }
         </select>
       </div>
 
       <div class="mb-2">
-        <button type="submit" class="btn btn-primary">Salvar</button>
+        <label for="neighborhood">Bairro*</label>
+        <input type="text" name="neighborhood" id="neighborhood" class="form-control"
+          [(ngModel)]="user.neighborhood" required maxlength="100">
+      </div>
+
+      <div class="mb-2">
+        <label for="profile">Perfil*</label>
+        <select name="profile" id="profile" class="form-select"
+          [(ngModel)]="user.profile" required>
+          <option value="">Selecione</option>
+          @for (profile of profiles; track profile.value) {
+            <option [value]="profile.value">{{ profile.label }}</option>
+          }
+        </select>
+      </div>
+
+      @if (user.profile === 'PRESTADOR') {
+        <div class="mb-2">
+          <label for="displayName">Nome de divulgação</label>
+          <input type="text" name="displayName" id="displayName" class="form-control"
+            [(ngModel)]="user.displayName" maxlength="100">
+        </div>
+      }
+
+      <div class="mb-2">
+        <button type="submit" class="btn btn-primary"
+          [disabled]="f.invalid || !passwordsMatch()">Salvar</button>
       </div>
       <div class="mb-2">
-        <button type="button" class="btn btn-secondary">Cancelar</button>
+        <button type="button" class="btn btn-secondary" (click)="clear(f)">Cancelar</button>
       </div>
     </form>
 

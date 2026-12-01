@@ -1,0 +1,66 @@
+package br.edu.ifspcjo.repareai.api;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import br.edu.ifspcjo.repareai.service.exception.EmailAlreadyRegisteredException;
+import br.edu.ifspcjo.repareai.service.exception.PasswordTooLongException;
+import br.edu.ifspcjo.repareai.service.exception.UserNotFoundException;
+
+@RestControllerAdvice
+public class ApiExceptionHandler {
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<List<ApiError>> handleUserNotFound(UserNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(List.of(new ApiError("Usuário não encontrado", "UserNotFoundException")));
+    }
+
+    @ExceptionHandler(EmailAlreadyRegisteredException.class)
+    public ResponseEntity<List<ApiError>> handleDuplicateEmail(EmailAlreadyRegisteredException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(List.of(new ApiError("E-mail já cadastrado", "EmailAlreadyRegisteredException")));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<List<ApiError>> handleValidation(MethodArgumentNotValidException exception) {
+        List<ApiError> errors = exception.getBindingResult().getFieldErrors().stream()
+                .map(error -> new ApiError(validationMessage(error.getField()), error.getField()))
+                .toList();
+        return ResponseEntity.badRequest().body(errors);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<List<ApiError>> handleUnreadableMessage(HttpMessageNotReadableException exception) {
+        return ResponseEntity.badRequest()
+                .body(List.of(new ApiError("Dados enviados em formato inválido", "InvalidRequestBody")));
+    }
+
+    @ExceptionHandler(PasswordTooLongException.class)
+    public ResponseEntity<List<ApiError>> handlePasswordTooLong(PasswordTooLongException exception) {
+        return ResponseEntity.badRequest()
+                .body(List.of(new ApiError("A senha excede o tamanho máximo permitido", "InvalidPasswordLength")));
+    }
+
+    private String validationMessage(String field) {
+        return switch (field) {
+            case "name" -> "Informe um nome com no mínimo 3 caracteres";
+            case "email" -> "Informe um e-mail válido";
+            case "password" -> "A senha deve ter entre 8 e 72 caracteres";
+            case "birthDate" -> "A data de nascimento deve estar no passado";
+            case "gender" -> "Selecione um gênero válido";
+            case "neighborhood" -> "Informe seu bairro";
+            case "profile" -> "Selecione Morador ou Prestador";
+            default -> "Verifique o campo " + field;
+        };
+    }
+
+    public record ApiError(String userMessage, String developerMessage) {
+    }
+}
