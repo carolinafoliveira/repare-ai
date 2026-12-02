@@ -1,17 +1,19 @@
 :root {
-  --repare-blue: #244CDB;
-  --repare-blue-rgb: 36, 76, 219;
-  --repare-blue-dark: #1938AF;
-  --repare-navy: #172554;
-  --repare-orange: #FF801F;
-  --repare-blue-light: #F0F7FF;
+  --repare-dark-green: #192B25;
+  --repare-lime: #BEF264;
+  --repare-lime-rgb: 190, 242, 100;
+  --repare-lime-dark: #A3D94F;
+  --repare-purple: #6D28D9;
+  --repare-purple-rgb: 109, 40, 217;
+  --repare-purple-dark: #5B21B6;
+  --repare-off-white: #F4F6EF;
   --repare-white: #FFFFFF;
 
-  --bs-body-bg: var(--repare-white);
-  --bs-body-color: var(--repare-navy);
-  --bs-primary-rgb: var(--repare-blue-rgb);
-  --bs-link-color-rgb: var(--repare-blue-rgb);
-  --bs-link-hover-color-rgb: 25, 56, 175;
+  --bs-body-bg: var(--repare-off-white);
+  --bs-body-color: var(--repare-dark-green);
+  --bs-primary-rgb: var(--repare-lime-rgb);
+  --bs-link-color-rgb: var(--repare-purple-rgb);
+  --bs-link-hover-color-rgb: 91, 33, 182;
 }
 
 body {
@@ -37,38 +39,43 @@ main:has(> app-login-form) {
 
 .form-control:focus,
 .form-select:focus {
-  border-color: var(--repare-blue);
-  box-shadow: 0 0 0 0.25rem rgba(var(--repare-blue-rgb), 0.2);
+  border-color: var(--repare-purple);
+  box-shadow: 0 0 0 0.25rem rgba(var(--repare-purple-rgb), 0.2);
 }
 
 .btn-primary {
-  --bs-btn-color: var(--repare-white);
-  --bs-btn-bg: var(--repare-blue);
-  --bs-btn-border-color: var(--repare-blue);
-  --bs-btn-hover-bg: var(--repare-blue-dark);
-  --bs-btn-hover-border-color: var(--repare-blue-dark);
-  --bs-btn-active-bg: var(--repare-blue-dark);
-  --bs-btn-active-border-color: var(--repare-blue-dark);
-  --bs-btn-disabled-bg: var(--repare-blue);
-  --bs-btn-disabled-border-color: var(--repare-blue);
-  --bs-btn-focus-shadow-rgb: var(--repare-blue-rgb);
+  --bs-btn-color: var(--repare-dark-green);
+  --bs-btn-bg: var(--repare-lime);
+  --bs-btn-border-color: var(--repare-lime);
+  --bs-btn-hover-color: var(--repare-dark-green);
+  --bs-btn-hover-bg: var(--repare-lime-dark);
+  --bs-btn-hover-border-color: var(--repare-lime-dark);
+  --bs-btn-active-color: var(--repare-dark-green);
+  --bs-btn-active-bg: var(--repare-lime-dark);
+  --bs-btn-active-border-color: var(--repare-lime-dark);
+  --bs-btn-disabled-color: var(--repare-dark-green);
+  --bs-btn-disabled-bg: var(--repare-lime);
+  --bs-btn-disabled-border-color: var(--repare-lime);
+  --bs-btn-focus-shadow-rgb: var(--repare-lime-rgb);
 }
 
 .btn-secondary {
-  --bs-btn-color: var(--repare-blue-dark);
-  --bs-btn-bg: var(--repare-blue-light);
-  --bs-btn-border-color: var(--repare-blue);
-  --bs-btn-hover-bg: var(--repare-blue-dark);
-  --bs-btn-hover-border-color: var(--repare-blue-dark);
-  --bs-btn-active-bg: var(--repare-blue-dark);
-  --bs-btn-active-border-color: var(--repare-blue-dark);
-  --bs-btn-focus-shadow-rgb: var(--repare-blue-rgb);
+  --bs-btn-color: var(--repare-white);
+  --bs-btn-bg: var(--repare-purple);
+  --bs-btn-border-color: var(--repare-purple);
+  --bs-btn-hover-color: var(--repare-white);
+  --bs-btn-hover-bg: var(--repare-purple-dark);
+  --bs-btn-hover-border-color: var(--repare-purple-dark);
+  --bs-btn-active-color: var(--repare-white);
+  --bs-btn-active-bg: var(--repare-purple-dark);
+  --bs-btn-active-border-color: var(--repare-purple-dark);
+  --bs-btn-focus-shadow-rgb: var(--repare-purple-rgb);
 }
 
 footer {
-  background-color: var(--repare-navy);
+  background-color: var(--repare-dark-green);
   color: var(--repare-white);
-  border-top: 4px solid var(--repare-orange);
+  border-top: 4px solid var(--repare-dark-green);
   text-align: center;
   padding: 10px 0;
 }

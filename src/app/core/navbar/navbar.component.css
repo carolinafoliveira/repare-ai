@@ -3,8 +3,14 @@
 }
 
 .navbar {
+  background-color: var(--repare-dark-green) !important;
   --bs-navbar-color: var(--repare-white);
   --bs-navbar-hover-color: var(--repare-white);
+}
+
+.navbar-brand,
+.navbar-brand:hover {
+  color: var(--repare-lime);
 }
 
 .nav-link:hover,

@@ -4,7 +4,7 @@ public class UserNotFoundException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
 
-    public UserNotFoundException(Long id) {
+    public UserNotFoundException(long id) {
         super("User with id " + id + " was not found.");
     }
 }

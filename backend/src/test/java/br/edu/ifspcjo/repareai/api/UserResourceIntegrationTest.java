@@ -35,6 +35,7 @@ import br.edu.ifspcjo.repareai.domain.model.User;
 @ActiveProfiles("test")
 @AutoConfigureMockMvc
 @Transactional
+@SuppressWarnings("null")
 class UserResourceIntegrationTest {
 
     @Autowired
