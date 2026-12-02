@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifspcjo.repareai.api.dto.UserRegistrationRequest;
 import br.edu.ifspcjo.repareai.api.dto.UserResponse;
-import br.edu.ifspcjo.repareai.domain.model.Permission;
 import br.edu.ifspcjo.repareai.domain.model.User;
 import br.edu.ifspcjo.repareai.repository.PermissionRepository;
 import br.edu.ifspcjo.repareai.repository.UserRepository;
@@ -69,7 +68,7 @@ public class UserService {
     }
 
     @Transactional(readOnly = true)
-    public UserResponse findById(Long id) {
+    public UserResponse findById(long id) {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException(id));
         return UserResponse.from(user);

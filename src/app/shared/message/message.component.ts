@@ -13,6 +13,6 @@ export class MessageComponent {
   @Input({ required: true }) text!: string;
 
   hasError(): boolean {
-    return this.control.hasError(this.error) && this.control.touched;
+    return this.control.hasError(this.error) && this.control.touched === true;
   }
 }

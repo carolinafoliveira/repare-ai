@@ -1,7 +1,5 @@
 package br.edu.ifspcjo.repareai.api;
 
-import java.time.Instant;
-
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

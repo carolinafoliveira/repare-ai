@@ -1,7 +1,6 @@
 package br.edu.ifspcjo.repareai.api;
 
-import static org.hamcrest.Matchers.not;
-import static org.hamcrest.Matchers.hasKey;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -15,30 +14,25 @@ import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.lang.NonNull;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
 import br.edu.ifspcjo.repareai.repository.UserRepository;
 import br.edu.ifspcjo.repareai.repository.PermissionRepository;
-import br.edu.ifspcjo.repareai.domain.model.Permission;
 import br.edu.ifspcjo.repareai.domain.model.User;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:repareai;DB_CLOSE_DELAY=-1",
-        "spring.datasource.driver-class-name=org.h2.Driver",
-        "spring.datasource.username=sa",
-        "spring.datasource.password=",
-        "spring.jpa.hibernate.ddl-auto=create-drop",
-        "spring.flyway.enabled=false",
         "app.security.jwt-secret-base64=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
 })
+@ActiveProfiles("test")
 @AutoConfigureMockMvc
 @Transactional
 class UserResourceIntegrationTest {
@@ -58,22 +52,16 @@ class UserResourceIntegrationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    @BeforeEach
-    void seedPermissions() {
-        permissionRepository.save(new Permission(1L, "ROLE_USER"));
-        permissionRepository.save(new Permission(2L, "ROLE_ADMIN"));
-    }
-
     @Test
     void registersAndReturnsUserWithoutPassword() throws Exception {
         MvcResult result = mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("ana@example.com")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.email").value("ana@example.com"))
                 .andExpect(jsonPath("$.profile").value("MORADOR"))
-                .andExpect(jsonPath("$", not(hasKey("password"))))
+                .andExpect(jsonPath("$.password").doesNotHaveJsonPath())
                 .andReturn();
 
         String id = objectMapper.readTree(result.getResponse().getContentAsString()).get("id").asText();
@@ -83,14 +71,14 @@ class UserResourceIntegrationTest {
         mockMvc.perform(get("/api/users/{id}", id).header("Authorization", "Bearer " + token))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.email").value("ana@example.com"))
-                .andExpect(jsonPath("$", not(hasKey("password"))));
+                .andExpect(jsonPath("$.password").doesNotHaveJsonPath());
 
         mockMvc.perform(get("/api/users").header("Authorization", "Bearer " + token))
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.userMessage")
                         .value("Você não tem permissão para executar esta ação"));
 
-        String storedPassword = userRepository.findAll().get(0).getPasswordHash();
+        String storedPassword = userRepository.findByEmailIgnoreCase("ana@example.com").orElseThrow().getPasswordHash();
         assertNotEquals("senha-segura-123", storedPassword);
         assertTrue(passwordEncoder.matches("senha-segura-123", storedPassword));
     }
@@ -98,12 +86,12 @@ class UserResourceIntegrationTest {
     @Test
     void rejectsDuplicateEmailWithoutReturningPassword() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("ana@example.com")))
                 .andExpect(status().isCreated());
 
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("ANA@example.com")))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$[0].userMessage").value("E-mail já cadastrado"));
@@ -112,7 +100,7 @@ class UserResourceIntegrationTest {
     @Test
     void returnsNotFoundForUnknownUser() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("ana@example.com")))
                 .andExpect(status().isCreated());
         String token = loginToken("ana@example.com", "senha-segura-123");
@@ -125,7 +113,7 @@ class UserResourceIntegrationTest {
     @Test
     void validatesRequiredFields() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content("{\"email\":\"nao-e-email\"}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0].userMessage").exists());
@@ -134,8 +122,8 @@ class UserResourceIntegrationTest {
     @Test
     void rejectsFutureBirthDate() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(validUser("ana@example.com").replace("03/10/2000", "31/12/2999")))
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
+                        .content(validUser("ana@example.com", "31/12/2999")))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$[0].userMessage").value("A data de nascimento deve estar no passado"));
     }
@@ -160,12 +148,12 @@ class UserResourceIntegrationTest {
     @Test
     void rejectsIncorrectLoginCredentials() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("ana@example.com")))
                 .andExpect(status().isCreated());
 
         mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(loginRequest("ana@example.com", "senha-incorreta")))
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.userMessage").value("Usuário e/ou senha inválidos"));
@@ -174,7 +162,7 @@ class UserResourceIntegrationTest {
     @Test
     void adminCanListUsersAfterLogin() throws Exception {
         mockMvc.perform(post("/api/users")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(validUser("admin@example.com")))
                 .andExpect(status().isCreated());
         User admin = userRepository.findByEmailIgnoreCase("admin@example.com").orElseThrow();
@@ -190,7 +178,7 @@ class UserResourceIntegrationTest {
 
     private String loginToken(String email, String password) throws Exception {
         MvcResult result = mockMvc.perform(post("/api/auth/login")
-                        .contentType(MediaType.APPLICATION_JSON)
+                        .contentType(MediaType.APPLICATION_JSON_VALUE)
                         .content(loginRequest(email, password)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.tokenType").value("Bearer"))
@@ -199,24 +187,28 @@ class UserResourceIntegrationTest {
                 .get("accessToken").asText();
     }
 
-    private String loginRequest(String email, String password) {
-        return """
+    private @NonNull String loginRequest(String email, String password) {
+        return requireNonNull("""
                 {"email":"%s","password":"%s"}
-                """.formatted(email, password);
+                """.formatted(email, password));
     }
 
-    private String validUser(String email) {
-        return """
+    private @NonNull String validUser(String email) {
+        return validUser(email, "03/10/2000");
+    }
+
+    private @NonNull String validUser(String email, String birthDate) {
+        return requireNonNull("""
                 {
                   "name": "Ana da Silva",
                   "email": "%s",
                   "password": "senha-segura-123",
-                  "birthDate": "03/10/2000",
+                  "birthDate": "%s",
                   "gender": "FEMININO",
                   "neighborhood": "Abernessia",
                   "profile": "MORADOR",
                   "displayName": ""
                 }
-                """.formatted(email);
+                """.formatted(email, birthDate));
     }
 }

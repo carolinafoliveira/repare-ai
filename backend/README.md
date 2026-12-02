@@ -56,8 +56,14 @@ WHERE u.email = 'email-confirmado@exemplo.com'
 
 ## Migrações e testes
 
-O Flyway cria as tabelas `users`, `permissions` e `user_permissions` ao iniciar a aplicação. Os testes de integração usam H2 em memória e cobrem cadastro, login, emissão e uso do JWT, controle de permissões e respostas de autenticação:
+O Flyway cria as tabelas `users`, `permissions` e `user_permissions` ao iniciar a aplicação. Os testes de integração usam MySQL 8 no banco dedicado `repareai_test` e executam as mesmas migrações Flyway da aplicação. Os dados inseridos por cada teste são revertidos ao final da transação. Reserve esse banco para a suíte.
+
+Na pasta `backend`, configure as credenciais do MySQL de teste e execute:
 
 ```powershell
+$env:TEST_DB_USERNAME = "seu_usuario_mysql"
+$env:TEST_DB_PASSWORD = "sua_senha_mysql"
 .\mvnw.cmd test
 ```
+
+O endereço padrão é `localhost:3306`. Use `TEST_DB_HOST` e `TEST_DB_PORT` para alterá-lo. Se o usuário de teste não puder criar bancos, crie previamente o banco `repareai_test` e conceda a ele as permissões para executar as migrações e os testes nesse banco.
