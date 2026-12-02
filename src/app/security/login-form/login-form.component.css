@@ -1,3 +1,26 @@
 :host {
-  display: block;
+  display: flex;
+  flex: 1;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+h1 {
+  margin-top: 1.5rem;
+}
+
+.login-fields {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding-block: 1rem;
+}
+
+form {
+  width: 100%;
+  max-width: 24rem;
 }

@@ -1,3 +1,19 @@
+:root {
+  --repare-blue: #244CDB;
+  --repare-blue-rgb: 36, 76, 219;
+  --repare-blue-dark: #1938AF;
+  --repare-navy: #172554;
+  --repare-orange: #FF801F;
+  --repare-blue-light: #F0F7FF;
+  --repare-white: #FFFFFF;
+
+  --bs-body-bg: var(--repare-white);
+  --bs-body-color: var(--repare-navy);
+  --bs-primary-rgb: var(--repare-blue-rgb);
+  --bs-link-color-rgb: var(--repare-blue-rgb);
+  --bs-link-hover-color-rgb: 25, 56, 175;
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -14,34 +30,45 @@ main {
   flex: 1;
 }
 
-body {
-  background-color: #F0F7FF;
-  color: #172554;
+main:has(> app-login-form) {
+  display: flex;
+  flex-direction: column;
 }
 
-h2, .link {
-  color: #244CDB;
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--repare-blue);
+  box-shadow: 0 0 0 0.25rem rgba(var(--repare-blue-rgb), 0.2);
 }
 
-input, select {
-  background-color: #FFFFFF;
-  color: #172554;
-  border-color: #64748B;
+.btn-primary {
+  --bs-btn-color: var(--repare-white);
+  --bs-btn-bg: var(--repare-blue);
+  --bs-btn-border-color: var(--repare-blue);
+  --bs-btn-hover-bg: var(--repare-blue-dark);
+  --bs-btn-hover-border-color: var(--repare-blue-dark);
+  --bs-btn-active-bg: var(--repare-blue-dark);
+  --bs-btn-active-border-color: var(--repare-blue-dark);
+  --bs-btn-disabled-bg: var(--repare-blue);
+  --bs-btn-disabled-border-color: var(--repare-blue);
+  --bs-btn-focus-shadow-rgb: var(--repare-blue-rgb);
 }
 
-button {
-  background-color: #244CDB;
-  color: #FFFFFF;
-}
-
-button:hover {
-  background-color: #1938AF;
+.btn-secondary {
+  --bs-btn-color: var(--repare-blue-dark);
+  --bs-btn-bg: var(--repare-blue-light);
+  --bs-btn-border-color: var(--repare-blue);
+  --bs-btn-hover-bg: var(--repare-blue-dark);
+  --bs-btn-hover-border-color: var(--repare-blue-dark);
+  --bs-btn-active-bg: var(--repare-blue-dark);
+  --bs-btn-active-border-color: var(--repare-blue-dark);
+  --bs-btn-focus-shadow-rgb: var(--repare-blue-rgb);
 }
 
 footer {
-  background-color: #172554;
-  color: #FFFFFF;
-  border-top: 4px solid #FF801F;
+  background-color: var(--repare-navy);
+  color: var(--repare-white);
+  border-top: 4px solid var(--repare-orange);
   text-align: center;
   padding: 10px 0;
 }
