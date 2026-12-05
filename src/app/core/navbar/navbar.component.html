@@ -1,26 +1,29 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-3">
-  <div class="container">
-    <a class="navbar-brand p-0" routerLink="/home" aria-label="Repare Aí — Painel inicial">
-      <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="56" height="56">
+<nav class="navbar navbar-expand-lg" aria-label="Menu principal">
+  <div class="navbar-layout">
+    <a class="navbar-brand" routerLink="/home" aria-label="Repare Aí — Painel inicial" (click)="menuExpanded = false">
+      <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="48" height="48">
+      <span>Repare <span class="brand-accent">Aí</span></span>
     </a>
 
     <button class="navbar-toggler" type="button" aria-controls="navbarContent"
-      [attr.aria-expanded]="menuExpanded" aria-label="Abrir menu" (click)="toggleMenu()">
-      <span class="navbar-toggler-icon"></span>
+      [attr.aria-expanded]="menuExpanded" [attr.aria-label]="menuExpanded ? 'Fechar menu' : 'Abrir menu'"
+      (click)="toggleMenu()">
+      <i class="bi bi-list" aria-hidden="true"></i>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarContent" [class.show]="menuExpanded">
-      <ul class="navbar-nav me-auto">
+      <ul class="navbar-nav me-lg-auto">
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
-            Painel inicial
+          <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page"
+            (click)="menuExpanded = false">
+            <i class="bi bi-house" aria-hidden="true"></i> Painel inicial
           </a>
         </li>
         @if (auth.hasPermission(searchPermission)) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/repair-requests" routerLinkActive="active" ariaCurrentWhenActive="page"
               [routerLinkActiveOptions]="{ exact: true }" (click)="menuExpanded = false">
-              Minhas solicitações
+              <i class="bi bi-clipboard" aria-hidden="true"></i> Minhas solicitações
             </a>
           </li>
         }
@@ -28,16 +31,23 @@
           <li class="nav-item">
             <a class="nav-link" routerLink="/repair-requests/new" routerLinkActive="active" ariaCurrentWhenActive="page"
               (click)="menuExpanded = false">
-              Nova solicitação
+              <i class="bi bi-plus-circle" aria-hidden="true"></i> Nova solicitação
             </a>
           </li>
         }
       </ul>
 
-      <div class="d-flex align-items-center gap-3">
-        <span class="navbar-text">{{ auth.jwtPayload?.name }}</span>
-        <button type="button" class="btn btn-outline-light btn-sm" (click)="logout()">Sair</button>
-      </div>
+      <details class="profile-menu" #profileMenu (keydown.escape)="profileMenu.open = false; profileSummary.focus()">
+        <summary class="profile-summary" #profileSummary>
+          <span class="profile-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
+          <span class="profile-name">{{ auth.jwtPayload?.name }}</span>
+          <i class="bi bi-chevron-down profile-chevron" aria-hidden="true"></i>
+        </summary>
+        <button type="button" class="profile-logout"
+          (click)="profileMenu.open = false; menuExpanded = false; logout()">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair
+        </button>
+      </details>
     </div>
   </div>
 </nav>

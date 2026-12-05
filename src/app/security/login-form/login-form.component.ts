@@ -20,6 +20,7 @@ import { AuthService } from '../auth.service';
 export class LoginFormComponent {
   email = '';
   password = '';
+  passwordVisible = false;
 
   constructor(
     public readonly authService: AuthService,
@@ -43,6 +44,7 @@ export class LoginFormComponent {
       })
       .catch((error: unknown) => {
         this.password = '';
+        this.passwordVisible = false;
         this.errorHandler.handle(error);
       });
   }
@@ -50,6 +52,7 @@ export class LoginFormComponent {
   logout(): void {
     this.authService.logout();
     this.password = '';
+    this.passwordVisible = false;
     this.messageService.success('Você saiu da sua conta.');
   }
 }

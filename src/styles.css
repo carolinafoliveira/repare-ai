@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap');
+
 :root {
   --repare-dark-green: #192B25;
   --repare-lime: #BEF264;
@@ -8,6 +10,11 @@
   --repare-purple-dark: #5B21B6;
   --repare-off-white: #F4F6EF;
   --repare-white: #FFFFFF;
+  --repare-body-font: 'Inter', system-ui, sans-serif;
+  --repare-heading-font: 'Poppins', var(--repare-body-font);
+  --repare-logo-purple: #8816A4;
+  --repare-content-width: 80rem;
+  --repare-content-gutter: clamp(1rem, 4vw, 2.5rem);
 
   --bs-body-bg: var(--repare-off-white);
   --bs-body-color: var(--repare-dark-green);
@@ -32,9 +39,23 @@ main {
   flex: 1;
 }
 
-main:has(> app-login-form) {
+main:has(> app-login-form, > app-home) {
   display: flex;
   flex-direction: column;
+}
+
+main:has(> app-home) + app-footer footer,
+main:has(> app-login-form) + app-footer footer {
+  margin-top: 0 !important;
+  font-family: var(--repare-body-font);
+}
+
+main:has(> app-login-form) + app-footer footer {
+  padding-block: 0.625rem !important;
+  border-top: 0;
+  background: var(--repare-off-white);
+  color: var(--repare-dark-green);
+  font-size: 0.8125rem;
 }
 
 .form-control:focus,

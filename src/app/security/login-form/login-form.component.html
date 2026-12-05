@@ -1,37 +1,67 @@
-<div class="container">
-  <h1 class="text-center">Entrar no Repare Aí</h1>
+<div class="login-page">
+  <div class="login-decoration login-decoration-top" aria-hidden="true"></div>
+  <div class="login-decoration login-decoration-bottom" aria-hidden="true"></div>
 
-  <div class="login-fields">
-    <form #f="ngForm" autocomplete="off" (ngSubmit)="login()">
-      <div class="input-group mb-3">
-        <span class="input-group-text">
+  <header class="login-brand">
+    <img src="imagens/logo.v2.png" alt="" width="144" height="144">
+    <h1>Repare <span>Aí</span></h1>
+    <p>Rede de Conserto e Reaproveitamento</p>
+  </header>
+
+  <section class="login-card" aria-labelledby="login-title">
+    <header class="login-intro">
+      <h2 id="login-title">Entrar na sua conta</h2>
+      <p>Acesse a plataforma para solicitar ou oferecer serviços de conserto.</p>
+    </header>
+
+    <form #f="ngForm" (ngSubmit)="login()">
+      <div class="login-field">
+        <label for="email">E-mail</label>
+        <div class="login-input">
           <i class="bi bi-envelope" aria-hidden="true"></i>
-        </span>
-        <input type="email" name="email" id="email" class="form-control"
-          placeholder="E-mail" aria-label="E-mail" [(ngModel)]="email"
-          #emailField="ngModel" required email>
-        <app-message [control]="emailField" error="required" text="Informe o e-mail"></app-message>
-        <app-message [control]="emailField" error="email" text="Informe um e-mail válido"></app-message>
+          <input type="email" name="email" id="email" placeholder="Seu e-mail" autocomplete="username"
+            [(ngModel)]="email" #emailField="ngModel" required email
+            [attr.aria-invalid]="emailField.touched && emailField.invalid"
+            [attr.aria-describedby]="emailField.touched && emailField.invalid ? 'login-email-error' : null">
+        </div>
+        <div id="login-email-error" class="login-error" aria-live="polite">
+          <app-message [control]="emailField" error="required" text="Informe o e-mail"></app-message>
+          <app-message [control]="emailField" error="email" text="Informe um e-mail válido"></app-message>
+        </div>
       </div>
 
-      <div class="input-group mb-3">
-        <span class="input-group-text">
-          <i class="bi bi-file-lock" aria-hidden="true"></i>
-        </span>
-        <input type="password" name="password" id="password" class="form-control"
-          placeholder="Senha" aria-label="Senha" [(ngModel)]="password" required>
+      <div class="login-field">
+        <label for="password">Senha</label>
+        <div class="login-input">
+          <i class="bi bi-lock" aria-hidden="true"></i>
+          <input [type]="passwordVisible ? 'text' : 'password'" name="password" id="password"
+            placeholder="Sua senha" autocomplete="current-password" [(ngModel)]="password"
+            #passwordField="ngModel" required
+            [attr.aria-invalid]="passwordField.touched && passwordField.invalid"
+            [attr.aria-describedby]="passwordField.touched && passwordField.invalid ? 'login-password-error' : null">
+          <button type="button" class="password-toggle" (click)="passwordVisible = !passwordVisible"
+            [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'" aria-controls="password">
+            <i class="bi" [class.bi-eye]="!passwordVisible" [class.bi-eye-slash]="passwordVisible" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div id="login-password-error" class="login-error" aria-live="polite">
+          <app-message [control]="passwordField" error="required" text="Informe a senha"></app-message>
+        </div>
       </div>
 
-      <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-        <button type="submit" class="btn btn-primary" [disabled]="f.invalid">Entrar</button>
-        <a routerLink="/users/new" class="btn btn-secondary link">Criar conta</a>
-      </div>
+      <button type="submit" class="login-action login-submit" [disabled]="f.invalid">
+        Entrar <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </button>
+
+      <div class="login-divider">ou</div>
+
+      <a routerLink="/users/new" class="login-action login-register">
+        <i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta
+      </a>
 
       @if (authService.isAuthenticated) {
-        <div class="mb-3">
-          <button type="button" class="btn btn-outline-secondary" (click)="logout()">Sair</button>
-        </div>
+        <button type="button" class="login-logout" (click)="logout()">Sair</button>
       }
     </form>
-  </div>
+  </section>
 </div>
