@@ -1,6 +1,6 @@
 # API do Repare Aí
 
-API REST Spring Boot para cadastro, autenticação e consulta de usuários. O pacote Java da aplicação é `br.edu.ifspcjo.repareai`; os nomes e as rotas do exemplo iFitness foram adaptados ao Repare Aí.
+API REST Spring Boot para cadastro e autenticação de usuários e gerenciamento de solicitações de conserto.
 
 ## Requisitos
 
@@ -54,9 +54,33 @@ WHERE u.email = 'email-confirmado@exemplo.com'
   );
 ```
 
+## Solicitações de conserto
+
+A migração V4 cria a tabela `repair_requests`, com uma chave estrangeira para o morador em `users`. Moradores novos e já cadastrados recebem as permissões de solicitação. A V3 fica no histórico do Flyway e os dados de ofertas existentes são preservados. Quem já está autenticado precisa entrar novamente para que o JWT inclua as novas permissões.
+
+| Requisição | Resultado |
+| --- | --- |
+| `GET /api/repair-requests` | Lista as próprias solicitações, das mais recentes às mais antigas. Aceita `category`, `initialDate` e `finalDate`. As datas no filtro usam `yyyy-MM-dd` e são inclusivas. |
+| `GET /api/repair-requests/{id}` | Retorna uma solicitação do morador autenticado. |
+| `POST /api/repair-requests` | Cria a solicitação e responde `201 Created`. |
+| `PUT /api/repair-requests/{id}` | Atualiza nome do item, categoria e descrição e responde `200 OK`. |
+| `DELETE /api/repair-requests/{id}` | Exclui a solicitação e responde `204 No Content`. |
+
+Para testar, faça login como `MORADOR` e use o JWT como Bearer token. O solicitante vem do token, e a data de cadastro é definida pela API. Use este corpo no POST ou PUT:
+
+```json
+{
+  "itemName": "Máquina de lavar",
+  "category": "ELETRODOMESTICOS",
+  "description": "A máquina liga, mas o tambor não gira"
+}
+```
+
+Categorias aceitas: `ROUPAS`, `CALCADOS`, `MOVEIS`, `ELETRODOMESTICOS`, `ELETRONICOS` e `OUTROS`. Uma solicitação inexistente ou de outro morador retorna `404`. O cadastro recebe um corpo JSON.
+
 ## Migrações e testes
 
-O Flyway cria as tabelas `users`, `permissions` e `user_permissions` ao iniciar a aplicação. Os testes de integração usam MySQL 8 no banco dedicado `repareai_test` e executam as mesmas migrações Flyway da aplicação. Os dados inseridos por cada teste são revertidos ao final da transação. Reserve esse banco para a suíte.
+O Flyway cria as tabelas `users`, `permissions`, `user_permissions`, `repair_services` (histórico da V3) e `repair_requests` ao iniciar a aplicação. Os testes de integração usam MySQL 8 no banco dedicado `repareai_test` e executam as mesmas migrações Flyway da aplicação. Os dados inseridos por cada teste são revertidos ao final da transação. Reserve esse banco para a suíte.
 
 Na pasta `backend`, configure as credenciais do MySQL de teste e execute:
 

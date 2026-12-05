@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import br.edu.ifspcjo.repareai.api.dto.UserRegistrationRequest;
 import br.edu.ifspcjo.repareai.api.dto.UserResponse;
 import br.edu.ifspcjo.repareai.domain.model.User;
+import br.edu.ifspcjo.repareai.domain.model.UserProfile;
 import br.edu.ifspcjo.repareai.repository.PermissionRepository;
 import br.edu.ifspcjo.repareai.repository.UserRepository;
 import br.edu.ifspcjo.repareai.service.exception.EmailAlreadyRegisteredException;
@@ -55,8 +56,14 @@ public class UserService {
                 request.profile(),
                 normalizeDisplayName(request.displayName()));
 
-        user.setPermissions(List.of(permissionRepository.findById(1L)
-                .orElseThrow(() -> new IllegalStateException("Default user permission is not configured."))));
+        List<Long> permissionIds = user.getProfile() == UserProfile.MORADOR
+                ? List.of(1L, 6L, 7L, 8L)
+                : List.of(1L);
+        var permissions = permissionRepository.findAllById(permissionIds);
+        if (permissions.size() != permissionIds.size()) {
+            throw new IllegalStateException("Default user permissions are not configured.");
+        }
+        user.setPermissions(permissions);
         return UserResponse.from(userRepository.save(user));
     }
 

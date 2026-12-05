@@ -3,9 +3,11 @@ package br.edu.ifspcjo.repareai.api;
 import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -188,6 +190,62 @@ class UserResourceIntegrationTest {
                 .get("accessToken").asText();
     }
 
+    @Test
+    void managesAndFiltersOnlyTheAuthenticatedResidentsRequests() throws Exception {
+        String owner = registerResident("morador-a@example.com");
+        String other = registerResident("morador-b@example.com");
+        String body = """
+                {"itemName":"Jaqueta com zíper quebrado","category":"ROUPAS","description":"Conserto de jaquetas"}
+                """;
+        MvcResult created = mockMvc.perform(post("/api/repair-requests").header("Authorization", owner)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.requester.name").value("Ana da Silva"))
+                .andExpect(jsonPath("$.requester.passwordHash").doesNotHaveJsonPath())
+                .andReturn();
+        long id = objectMapper.readTree(created.getResponse().getContentAsString()).get("id").asLong();
+        String path = "/api/repair-requests/{id}";
+
+        mockMvc.perform(get("/api/repair-requests").header("Authorization", owner).param("category", "ROUPAS"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$[0].id").value(id));
+        mockMvc.perform(get("/api/repair-requests").header("Authorization", owner).param("category", "MOVEIS"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+        mockMvc.perform(get("/api/repair-requests").header("Authorization", owner).param("category", "INVALIDA"))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$[0].userMessage").value("Categoria com valor inválido"));
+        mockMvc.perform(get("/api/repair-requests").header("Authorization", other))
+                .andExpect(status().isOk()).andExpect(jsonPath("$").isEmpty());
+        mockMvc.perform(get(path, id).header("Authorization", other)).andExpect(status().isNotFound());
+        mockMvc.perform(put(path, id).header("Authorization", other)
+                        .contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isNotFound());
+        mockMvc.perform(delete(path, id).header("Authorization", other)).andExpect(status().isNotFound());
+        mockMvc.perform(put(path, id).header("Authorization", owner)
+                        .contentType(MediaType.APPLICATION_JSON).content(body.replace("jaquetas", "mochilas")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.description").value("Conserto de mochilas"));
+        mockMvc.perform(delete(path, id).header("Authorization", owner)).andExpect(status().isNoContent());
+        mockMvc.perform(delete(path, id).header("Authorization", owner)).andExpect(status().isNotFound());
+    }
+
+    @Test
+    void rejectsRepairRequestFromProviderAccount() throws Exception {
+        String email = "prestador@example.com";
+        mockMvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON)
+                        .content(validUser(email).replace("MORADOR", "PRESTADOR")))
+                .andExpect(status().isCreated());
+        String token = "Bearer " + loginToken(email, "senha-segura-123");
+        mockMvc.perform(post("/api/repair-requests").header("Authorization", token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"itemName":"Geladeira","category":"ELETRODOMESTICOS","description":"Não gela"}
+                                """))
+                .andExpect(status().isForbidden());
+    }
+
+    private String registerResident(String email) throws Exception {
+        mockMvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON).content(validUser(email)))
+                .andExpect(status().isCreated());
+        return "Bearer " + loginToken(email, "senha-segura-123");
+    }
     private @NonNull String loginRequest(String email, String password) {
         return requireNonNull("""
                 {"email":"%s","password":"%s"}

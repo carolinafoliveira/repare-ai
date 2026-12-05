@@ -12,40 +12,28 @@ O Repara Aí aproximará moradores de Campos do Jordão dos prestadores que ofer
 
 ## Como a aplicação funcionará
 
-1. O prestador fará login e cadastrará um serviço com título, categoria e descrição.
-2. O morador fará login, pesquisará os serviços por categoria e bairro e selecionará a oferta desejada.
-3. Ao solicitar o conserto, o morador descreverá o problema e poderá anexar uma foto do item.
-4. O prestador poderá consultar a foto vinculada à solicitação para avaliar o conserto.
+1. O morador fará login e abrirá uma solicitação com o nome do item, a categoria e a descrição do problema.
+2. O morador poderá consultar, editar e excluir suas próprias solicitações.
+3. Em uma etapa posterior, o morador poderá anexar uma foto do item para ajudar na avaliação do conserto.
 
 ## Tecnologias previstas
 
-A interface será desenvolvida em **Angular** e se comunicará com uma API em **Spring Boot**. A API usará o token **JWT** para identificar o prestador que cadastrar um serviço ou o morador que registrar uma solicitação.
+A interface será desenvolvida em **Angular** e se comunicará com uma API em **Spring Boot**. A API usa o token **JWT** para identificar o morador que registra uma solicitação.
 
 O backend Spring Boot está em [`backend/`](./backend/README.md). Ele oferece cadastro de usuários, login JWT, controle de permissões, validação, migração MySQL com Flyway e senhas armazenadas com BCrypt. A API protege as consultas de usuários e não cria uma conta administrativa ou credenciais padrão.
 
 A interface Angular oferece cadastro em `/users/new`, login JWT, sessão no navegador, proteção de rotas, painel inicial com os dados do usuário autenticado, navegação e páginas de acesso negado e 404. Para testar, cadastre pela própria tela um usuário chamado **Carolina Oliveira**, preencha os demais campos com dados válidos e escolha o e-mail e a senha usados depois no login. Não há usuário de teste criado automaticamente.
 
-Os recursos de serviços e solicitações de conserto ainda estão previstos para etapas futuras.
+A API permite que moradores cadastrem e gerenciem as próprias solicitações de conserto.
 
 ## Entidades e relacionamentos
 
 | Entidade | O que representa | Dados principais |
 | --- | --- | --- |
 | Usuário | Conta de acesso com perfil de morador ou prestador. | Nome, bairro, contato e perfil. O prestador também poderá informar um nome de divulgação. |
-| Serviço de Conserto | Oferta cadastrada pelo prestador e exibida na pesquisa dos moradores. | Título, categoria, descrição e prestador responsável. |
-| Solicitação de Conserto | Pedido de um morador para um serviço específico. | Descrição do problema, foto opcional, morador solicitante e serviço escolhido. |
+| Solicitação de Conserto | Pedido de um morador para consertar um item. | Nome do item, categoria, descrição do problema, data e morador solicitante. |
 
-Um prestador poderá cadastrar vários serviços, e cada serviço pertencerá a um único prestador. Um morador poderá abrir várias solicitações, e cada solicitação pertencerá ao morador que a criou.
-
-Um mesmo serviço poderá receber várias solicitações. No código, cada `SolicitacaoConserto` terá uma referência a um único `ServicoConserto`, mapeada com a anotação `@ManyToOne`.
-
-## Regra de negócio para serviços duplicados
-
-Ao cadastrar ou atualizar um serviço, a API verificará se o mesmo prestador já possui **outro serviço com o mesmo título e a mesma categoria**. Na atualização, a comparação considerará apenas os demais serviços desse prestador.
-
-Em caso de duplicidade, a API lançará a exceção `ServicoDuplicadoException` e retornará o status **HTTP 409 (Conflict)** com a mensagem:
-
-> Você já cadastrou um serviço com este título nesta categoria.
+Um morador pode abrir várias solicitações. Cada `RepairRequest` pertence a um único usuário, em um relacionamento `@ManyToOne`.
 
 ## Tópico de pesquisa
 
