@@ -29,5 +29,9 @@
         </tbody>
       </table>
     }
+
+    @if (auth.hasPermission(searchPermission)) {
+      <a routerLink="/repair-requests" class="btn btn-primary">Ver minhas solicitações</a>
+    }
   </div>
 </div>

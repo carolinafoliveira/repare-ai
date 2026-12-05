@@ -1,0 +1,68 @@
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { finalize } from 'rxjs';
+
+import { ErrorHandlerService } from '../core/error-handler.service';
+import { AuthService } from '../security/auth.service';
+import {
+  REPAIR_CATEGORIES, REGISTER_REPAIR_REQUEST, RepairCategory, RepairRequest, RepairRequestFilter
+} from './repair-request.model';
+import { RepairRequestService } from './repair-request.service';
+
+@Component({
+  selector: 'app-repair-request-list',
+  imports: [FormsModule, RouterLink],
+  templateUrl: './repair-request-list.component.html'
+})
+export class RepairRequestListComponent implements OnInit {
+  readonly categories = REPAIR_CATEGORIES;
+  readonly registerPermission = REGISTER_REPAIR_REQUEST;
+
+  filter: RepairRequestFilter = { category: '', initialDate: '', finalDate: '' };
+  requests: RepairRequest[] | null = null;
+  loading = false;
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor(
+    public readonly auth: AuthService,
+    private readonly repairRequests: RepairRequestService,
+    private readonly errorHandler: ErrorHandlerService
+  ) {}
+
+  ngOnInit(): void {
+    this.search();
+  }
+
+  get invalidPeriod(): boolean {
+    const { initialDate, finalDate } = this.filter;
+    return Boolean(initialDate && finalDate && initialDate > finalDate);
+  }
+
+  search(): void {
+    if (this.loading || this.invalidPeriod) {
+      return;
+    }
+
+    this.loading = true;
+    this.requests = null;
+    this.repairRequests.filter(this.filter).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.loading = false)
+    ).subscribe({
+      next: requests => this.requests = requests,
+      error: (error: unknown) => this.errorHandler.handle(error)
+    });
+  }
+
+  clear(): void {
+    this.filter = { category: '', initialDate: '', finalDate: '' };
+    this.search();
+  }
+
+  categoryLabel(value: RepairCategory): string {
+    return this.categories.find(category => category.value === value)?.label ?? value;
+  }
+}

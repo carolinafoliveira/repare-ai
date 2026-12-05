@@ -14,6 +14,22 @@
             Painel inicial
           </a>
         </li>
+        @if (auth.hasPermission(searchPermission)) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/repair-requests" routerLinkActive="active" ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: true }" (click)="menuExpanded = false">
+              Minhas solicitações
+            </a>
+          </li>
+        }
+        @if (auth.hasPermission(registerPermission)) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/repair-requests/new" routerLinkActive="active" ariaCurrentWhenActive="page"
+              (click)="menuExpanded = false">
+              Nova solicitação
+            </a>
+          </li>
+        }
       </ul>
 
       <div class="d-flex align-items-center gap-3">

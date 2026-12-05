@@ -1,0 +1,45 @@
+<div class="container py-4">
+  <div class="col-lg-6 mx-auto">
+    <h1 class="mb-4">Nova solicitação de conserto</h1>
+
+    <form #form="ngForm" (ngSubmit)="save(form)">
+      <fieldset [disabled]="saving">
+        <div class="mb-3">
+          <label for="itemName" class="form-label">Nome do item</label>
+          <input id="itemName" name="itemName" class="form-control" [(ngModel)]="request.itemName"
+            #itemName="ngModel" required maxlength="120" pattern="(.|\s)*\S(.|\s)*">
+          <app-message [control]="itemName" error="required" text="Informe o nome do item"></app-message>
+          <app-message [control]="itemName" error="pattern" text="Informe o nome do item"></app-message>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Categoria</label>
+          <select id="category" name="category" class="form-select" [(ngModel)]="request.category"
+            #category="ngModel" required>
+            <option value="">Selecione uma categoria</option>
+            @for (option of categories; track option.value) {
+              <option [value]="option.value">{{ option.label }}</option>
+            }
+          </select>
+          <app-message [control]="category" error="required" text="Selecione uma categoria"></app-message>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Descrição do problema</label>
+          <textarea id="description" name="description" class="form-control" rows="5"
+            [(ngModel)]="request.description" #description="ngModel" required maxlength="1000"
+            pattern="(.|\s)*\S(.|\s)*"></textarea>
+          <app-message [control]="description" error="required" text="Descreva o problema"></app-message>
+          <app-message [control]="description" error="pattern" text="Descreva o problema"></app-message>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">
+            {{ saving ? 'Salvando…' : 'Salvar' }}
+          </button>
+          <a [routerLink]="returnTo" class="btn btn-secondary">Voltar</a>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>

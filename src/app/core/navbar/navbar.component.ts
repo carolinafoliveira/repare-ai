@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
+import { REGISTER_REPAIR_REQUEST, SEARCH_REPAIR_REQUEST } from '../../repair-requests/repair-request.model';
 import { AuthService } from '../../security/auth.service';
 
 @Component({
@@ -10,6 +11,8 @@ import { AuthService } from '../../security/auth.service';
   styleUrl: './navbar.component.css'
 })
 export class NavbarComponent {
+  readonly searchPermission = SEARCH_REPAIR_REQUEST;
+  readonly registerPermission = REGISTER_REPAIR_REQUEST;
   menuExpanded = false;
 
   constructor(
