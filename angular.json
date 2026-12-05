@@ -24,6 +24,11 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "logo.v2.png",
+                "input": "imagens",
+                "output": "imagens"
               }
             ],
             "styles": [

@@ -1,6 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-3">
   <div class="container">
-    <a class="navbar-brand fw-bold" routerLink="/home">Repare Aí</a>
+    <a class="navbar-brand p-0" routerLink="/home" aria-label="Repare Aí — Painel inicial">
+      <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="56" height="56">
+    </a>
 
     <button class="navbar-toggler" type="button" aria-controls="navbarContent"
       [attr.aria-expanded]="menuExpanded" aria-label="Abrir menu" (click)="toggleMenu()">

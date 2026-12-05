@@ -8,9 +8,8 @@
   --bs-navbar-hover-color: var(--repare-white);
 }
 
-.navbar-brand,
-.navbar-brand:hover {
-  color: var(--repare-lime);
+.navbar-logo {
+  display: block;
 }
 
 .nav-link:hover,
