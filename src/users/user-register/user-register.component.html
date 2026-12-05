@@ -1,7 +1,7 @@
 <div class="container">
   <div class="col-lg-6 offset-lg-3 col-sm-12">
 
-    <form #f="ngForm" autocomplete="off" (ngSubmit)="save()">
+    <form #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
       <h1 class="text-center">Cadastre-se</h1>
 
       <div class="mb-2">
@@ -38,7 +38,7 @@
           required>
         <app-message [control]="confirmation" error="required" text="Confirme a senha"></app-message>
         @if (confirmation.touched && confirmation.value && !passwordsMatch()) {
-          <div class="invalid-feedback">As senhas não conferem</div>
+          <div class="invalid-feedback d-block">As senhas não conferem</div>
         }
       </div>
 
@@ -92,8 +92,9 @@
       }
 
       <div class="mb-2">
-        <button type="submit" class="btn btn-primary"
-          [disabled]="f.invalid || !passwordsMatch()">Salvar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="saving">
+          {{ saving ? 'Salvando…' : 'Salvar' }}
+        </button>
       </div>
       <div class="mb-2">
         <a routerLink="/login" class="btn btn-secondary link">Cancelar</a>

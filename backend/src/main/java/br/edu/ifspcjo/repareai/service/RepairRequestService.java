@@ -1,5 +1,7 @@
 package br.edu.ifspcjo.repareai.service;
 
+import static java.util.Objects.requireNonNull;
+
 import java.time.LocalDate;
 import java.util.List;
 
@@ -63,7 +65,7 @@ public class RepairRequestService {
 
     public void delete(long id, String email) {
         requireActiveResident(email);
-        repairRequests.delete(findOwnedRequest(id, email));
+        repairRequests.delete(requireNonNull(findOwnedRequest(id, email)));
     }
 
     private RepairRequest findOwnedRequest(long id, String email) {
@@ -73,7 +75,7 @@ public class RepairRequestService {
 
     private User requireActiveResident(String email) {
         User user = users.findByEmailIgnoreCase(email)
-                .filter(User::isActive)
+                .filter(candidate -> candidate.isActive())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST, "Usuário inexistente ou inativo"));
         if (user.getProfile() != UserProfile.MORADOR) {
             throw new AccessDeniedException("O gerenciamento de solicitações exige o perfil Morador");

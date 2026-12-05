@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { User } from '../../app/core/model';
@@ -35,6 +35,7 @@ export class UserRegisterComponent {
   ];
 
   passwordConfirmation = '';
+  saving = false;
 
   constructor(
     private readonly userService: UserService,
@@ -43,13 +44,23 @@ export class UserRegisterComponent {
     private readonly router: Router
   ) {}
 
-  save(): void {
+  save(form: NgForm): void {
+    if (this.saving) {
+      return;
+    }
+    if (form.invalid || !this.passwordsMatch()) {
+      form.control.markAllAsTouched();
+      return;
+    }
+
+    this.saving = true;
     this.userService.add(this.user)
       .then(async () => {
         await this.router.navigate(['/login']);
         this.messageService.success('Usuário cadastrado com sucesso! Faça o login.');
       })
-      .catch((error: unknown) => this.errorHandler.handle(error));
+      .catch((error: unknown) => this.errorHandler.handle(error))
+      .finally(() => this.saving = false);
   }
 
   passwordsMatch(): boolean {

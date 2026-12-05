@@ -1,5 +1,7 @@
 package br.edu.ifspcjo.repareai.service;
 
+import static java.util.Objects.requireNonNull;
+
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Locale;
@@ -59,7 +61,7 @@ public class UserService {
         List<Long> permissionIds = user.getProfile() == UserProfile.MORADOR
                 ? List.of(1L, 6L, 7L, 8L)
                 : List.of(1L);
-        var permissions = permissionRepository.findAllById(permissionIds);
+        var permissions = permissionRepository.findAllById(requireNonNull(permissionIds));
         if (permissions.size() != permissionIds.size()) {
             throw new IllegalStateException("Default user permissions are not configured.");
         }

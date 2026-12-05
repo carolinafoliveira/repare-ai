@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 
 import { routes } from './app.routes';
 import { AppComponent } from './app.component';
@@ -31,6 +31,7 @@ describe('AppComponent', () => {
   it('should render the login route and footer', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
+    await TestBed.inject(Router).navigateByUrl('/');
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;

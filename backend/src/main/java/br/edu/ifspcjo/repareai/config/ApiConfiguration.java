@@ -22,7 +22,6 @@ public class ApiConfiguration {
             @Value("${app.cors.allowed-origin:http://localhost:4200}") String allowedOrigin) {
         return new WebMvcConfigurer() {
             @Override
-            @SuppressWarnings("null")
             public void addCorsMappings(@NonNull CorsRegistry registry) {
                 registry.addMapping("/api/**")
                         .allowedOrigins(allowedOrigin)
