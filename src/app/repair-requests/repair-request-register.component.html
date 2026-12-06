@@ -1,43 +1,67 @@
-<div class="container py-4">
-  <div class="col-lg-6 mx-auto">
-    <h1 class="mb-4">Nova solicitação de conserto</h1>
+<div class="repare-page-surface register-page">
+  <div class="register-content">
+    <header class="register-header">
+      <span class="register-icon"><i class="bi bi-wrench" aria-hidden="true"></i></span>
+      <div>
+        <h1>Nova solicitação de conserto</h1>
+        <p>Preencha os dados abaixo para solicitar um serviço de conserto.</p>
+      </div>
+    </header>
 
-    <form #form="ngForm" (ngSubmit)="save(form)">
-      <fieldset [disabled]="saving">
-        <div class="mb-3">
-          <label for="itemName" class="form-label">Nome do item</label>
+    <form #form="ngForm" class="register-card" (ngSubmit)="save(form)" [attr.aria-busy]="saving">
+      <fieldset [disabled]="saving" class="register-fields">
+        <div>
+          <label for="itemName" class="form-label"><i class="bi bi-tag" aria-hidden="true"></i> Nome do item</label>
           <input id="itemName" name="itemName" class="form-control" [(ngModel)]="request.itemName"
-            #itemName="ngModel" required maxlength="120" pattern="(.|\s)*\S(.|\s)*">
-          <app-message [control]="itemName" error="required" text="Informe o nome do item"></app-message>
-          <app-message [control]="itemName" error="pattern" text="Informe o nome do item"></app-message>
+            #itemName="ngModel" placeholder="Ex.: Bicicleta, liquidificador, cadeira..."
+            required maxlength="120" pattern="(.|\s)*\S(.|\s)*"
+            [attr.aria-invalid]="itemName.touched && itemName.invalid"
+            [attr.aria-describedby]="itemName.touched && itemName.invalid ? 'item-name-error' : null">
+          <div id="item-name-error" aria-live="polite">
+            <app-message [control]="itemName" error="required" text="Informe o nome do item"></app-message>
+            <app-message [control]="itemName" error="pattern" text="Informe o nome do item"></app-message>
+          </div>
         </div>
 
-        <div class="mb-3">
-          <label for="category" class="form-label">Categoria</label>
+        <div>
+          <label for="category" class="form-label"><i class="bi bi-list-ul" aria-hidden="true"></i> Categoria</label>
           <select id="category" name="category" class="form-select" [(ngModel)]="request.category"
-            #category="ngModel" required>
+            #category="ngModel" required
+            [attr.aria-invalid]="category.touched && category.invalid"
+            [attr.aria-describedby]="category.touched && category.invalid ? 'category-error' : null">
             <option value="">Selecione uma categoria</option>
             @for (option of categories; track option.value) {
               <option [value]="option.value">{{ option.label }}</option>
             }
           </select>
-          <app-message [control]="category" error="required" text="Selecione uma categoria"></app-message>
+          <div id="category-error" aria-live="polite">
+            <app-message [control]="category" error="required" text="Selecione uma categoria"></app-message>
+          </div>
         </div>
 
-        <div class="mb-3">
-          <label for="description" class="form-label">Descrição do problema</label>
+        <div>
+          <label for="description" class="form-label">
+            <i class="bi bi-file-text" aria-hidden="true"></i> Descrição do problema
+          </label>
           <textarea id="description" name="description" class="form-control" rows="5"
-            [(ngModel)]="request.description" #description="ngModel" required maxlength="1000"
-            pattern="(.|\s)*\S(.|\s)*"></textarea>
-          <app-message [control]="description" error="required" text="Descreva o problema"></app-message>
-          <app-message [control]="description" error="pattern" text="Descreva o problema"></app-message>
+            [(ngModel)]="request.description" #description="ngModel"
+            placeholder="Descreva o problema do item, informando os detalhes necessários..."
+            required maxlength="1000" pattern="(.|\s)*\S(.|\s)*"
+            [attr.aria-invalid]="description.touched && description.invalid"
+            [attr.aria-describedby]="description.touched && description.invalid ? 'description-error' : null"></textarea>
+          <div id="description-error" aria-live="polite">
+            <app-message [control]="description" error="required" text="Descreva o problema"></app-message>
+            <app-message [control]="description" error="pattern" text="Descreva o problema"></app-message>
+          </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-2">
-          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">
-            {{ saving ? 'Salvando…' : 'Salvar' }}
+        <div class="register-actions">
+          <button type="submit" class="btn btn-primary register-button" [disabled]="form.invalid || saving">
+            <i class="bi bi-floppy" aria-hidden="true"></i> {{ saving ? 'Salvando…' : 'Salvar' }}
           </button>
-          <a [routerLink]="returnTo" class="btn btn-secondary">Voltar</a>
+          <a [routerLink]="returnTo" class="btn register-button register-back">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Voltar
+          </a>
         </div>
       </fieldset>
     </form>

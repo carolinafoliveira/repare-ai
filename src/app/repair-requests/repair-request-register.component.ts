@@ -14,7 +14,8 @@ import { RepairRequestService } from './repair-request.service';
 @Component({
   selector: 'app-repair-request-register',
   imports: [FormsModule, RouterLink, MessageComponent],
-  templateUrl: './repair-request-register.component.html'
+  templateUrl: './repair-request-register.component.html',
+  styleUrl: './repair-request-register.component.css'
 })
 export class RepairRequestRegisterComponent {
   readonly categories = REPAIR_CATEGORIES;

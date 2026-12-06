@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg" aria-label="Menu principal">
   <div class="navbar-layout">
     <a class="navbar-brand" routerLink="/home" aria-label="Repare Aí — Painel inicial" (click)="menuExpanded = false">
-      <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="48" height="48">
+      <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="64" height="64">
       <span>Repare <span class="brand-accent">Aí</span></span>
     </a>
 
@@ -16,14 +16,14 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page"
             (click)="menuExpanded = false">
-            <i class="bi bi-house" aria-hidden="true"></i> Painel inicial
+            Painel inicial
           </a>
         </li>
         @if (auth.hasPermission(searchPermission)) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/repair-requests" routerLinkActive="active" ariaCurrentWhenActive="page"
               [routerLinkActiveOptions]="{ exact: true }" (click)="menuExpanded = false">
-              <i class="bi bi-clipboard" aria-hidden="true"></i> Minhas solicitações
+              Minhas solicitações
             </a>
           </li>
         }
@@ -31,7 +31,7 @@
           <li class="nav-item">
             <a class="nav-link" routerLink="/repair-requests/new" routerLinkActive="active" ariaCurrentWhenActive="page"
               (click)="menuExpanded = false">
-              <i class="bi bi-plus-circle" aria-hidden="true"></i> Nova solicitação
+              Nova solicitação
             </a>
           </li>
         }

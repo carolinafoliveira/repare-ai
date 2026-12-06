@@ -62,6 +62,7 @@ describe('AppComponent', () => {
       const fixture = TestBed.createComponent(AppComponent);
       fixture.detectChanges();
       await TestBed.inject(Router).navigateByUrl('/home');
+      fixture.detectChanges();
       await fixture.whenStable();
       fixture.detectChanges();
 

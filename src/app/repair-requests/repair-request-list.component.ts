@@ -14,7 +14,8 @@ import { RepairRequestService } from './repair-request.service';
 @Component({
   selector: 'app-repair-request-list',
   imports: [FormsModule, RouterLink],
-  templateUrl: './repair-request-list.component.html'
+  templateUrl: './repair-request-list.component.html',
+  styleUrl: './repair-request-list.component.css'
 })
 export class RepairRequestListComponent implements OnInit {
   readonly categories = REPAIR_CATEGORIES;
@@ -23,6 +24,7 @@ export class RepairRequestListComponent implements OnInit {
   filter: RepairRequestFilter = { category: '', initialDate: '', finalDate: '' };
   requests: RepairRequest[] | null = null;
   loading = false;
+  filtersApplied = false;
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -48,6 +50,7 @@ export class RepairRequestListComponent implements OnInit {
 
     this.loading = true;
     this.requests = null;
+    this.filtersApplied = Boolean(this.filter.category || this.filter.initialDate || this.filter.finalDate);
     this.repairRequests.filter(this.filter).pipe(
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.loading = false)
