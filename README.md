@@ -26,6 +26,21 @@ A interface Angular oferece cadastro em `/users/new`, login JWT, sessão no nave
 
 A API permite que moradores cadastrem e gerenciem as próprias solicitações de conserto.
 
+## Estrutura e execução local
+
+- [`backend/`](./backend/README.md) contém a API Spring Boot e as migrações do banco.
+- [`frontend/`](./frontend/) contém a aplicação Angular, os estilos e as imagens.
+
+Configure e inicie a API seguindo o README do backend. Em outro terminal, a partir da raiz do repositório, inicie o Angular:
+
+```powershell
+cd frontend
+npm ci
+npm start
+```
+
+A interface abre em `http://localhost:4200` e usa a API em `http://localhost:8080`. Execute `npm run build` e `npm test` dentro de `frontend/`.
+
 ## Entidades e relacionamentos
 
 | Entidade | O que representa | Dados principais |
