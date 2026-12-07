@@ -1,3 +1,4 @@
+// Configura autenticação com JWT e autorização dos endpoints pelo Spring Security.
 package br.edu.ifspcjo.repareai.config;
 
 import java.util.Base64;
@@ -40,6 +41,7 @@ import org.springframework.security.web.access.AccessDeniedHandler;
 import br.edu.ifspcjo.repareai.api.ApiExceptionHandler.ApiError;
 
 @Configuration
+// A segurança por método permite verificar as permissões declaradas com @PreAuthorize.
 @EnableWebSecurity
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -47,6 +49,7 @@ public class SecurityConfig {
     private static final String ISSUER = "repare-ai-api";
 
     @Bean
+    // Carrega o segredo em Base64 da configuração e exige o tamanho mínimo usado para assinar com HS256.
     SecretKey jwtSecretKey(@Value("${app.security.jwt-secret-base64}") String secretBase64) {
         byte[] secret = Base64.getDecoder().decode(secretBase64);
         if (secret.length < 32) {
@@ -56,6 +59,7 @@ public class SecurityConfig {
     }
 
     @Bean
+    // Confere a assinatura, a validade e o emissor esperado antes de aceitar o token.
     JwtDecoder jwtDecoder(SecretKey jwtSecretKey) {
         NimbusJwtDecoder decoder = NimbusJwtDecoder.withSecretKey(jwtSecretKey)
                 .macAlgorithm(MacAlgorithm.HS256)
@@ -64,6 +68,7 @@ public class SecurityConfig {
         return decoder;
     }
 
+    // Configura o emissor do JWT com a mesma chave e algoritmo usados na validação.
     @Bean
     JwtEncoder jwtEncoder(SecretKey jwtSecretKey) {
         JWK jwk = new OctetSequenceKey.Builder(jwtSecretKey)
@@ -74,6 +79,7 @@ public class SecurityConfig {
         return new NimbusJwtEncoder(jwkSource);
     }
 
+    // Define as respostas JSON para autenticação ausente ou inválida e permissão insuficiente.
     @Bean
     SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -92,6 +98,7 @@ public class SecurityConfig {
                     new ApiError("Você não tem permissão para executar esta ação", "Forbidden"));
         };
 
+        // A API autentica cada chamada pelo token, com cadastro e login públicos.
         http
                 .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
@@ -111,6 +118,7 @@ public class SecurityConfig {
 
     @Bean
     JwtAuthenticationConverter jwtAuthenticationConverter() {
+        // Lê a lista de permissões da claim emitida no login, preservando os nomes usados na autorização.
         JwtGrantedAuthoritiesConverter authoritiesConverter = new JwtGrantedAuthoritiesConverter();
         authoritiesConverter.setAuthoritiesClaimName("authorities");
         authoritiesConverter.setAuthorityPrefix("");
@@ -120,6 +128,7 @@ public class SecurityConfig {
         return converter;
     }
 
+    // Fornece o gerenciador que o endpoint de login usa para validar as credenciais.
     @Bean
     AuthenticationManager authenticationManager(AuthenticationConfiguration configuration) throws Exception {
         return configuration.getAuthenticationManager();

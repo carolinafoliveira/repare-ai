@@ -1,3 +1,4 @@
+// Adapta a conta do banco ao formato que o Spring Security usa para autenticar.
 package br.edu.ifspcjo.repareai.security;
 
 import java.util.Locale;
@@ -20,6 +21,7 @@ public class AppUserDetailsService implements UserDetailsService {
     }
 
     @Override
+    // O Spring chama este método durante o login para buscar a conta pelo e-mail.
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         String normalizedEmail = email.trim().toLowerCase(Locale.ROOT);
         User user = userRepository.findByEmailIgnoreCase(normalizedEmail)

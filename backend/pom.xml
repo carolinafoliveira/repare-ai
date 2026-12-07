@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- O Maven usa este arquivo para definir a versão do Java, baixar dependências e executar a compilação e os testes. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
+  <!-- O projeto pai do Spring Boot fornece versões compatíveis para as dependências e plugins. -->
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
@@ -17,10 +19,12 @@
   <name>Repare Aí API</name>
   <description>API REST do projeto Repare Aí</description>
 
+  <!-- A propriedade java.version define a versão usada na compilação. -->
   <properties>
     <java.version>25</java.version>
   </properties>
 
+  <!-- Bibliotecas para HTTP, persistência, validação, segurança, migrações e testes. -->
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -68,6 +72,7 @@
     </dependency>
   </dependencies>
 
+  <!-- O plugin do Spring Boot prepara e executa a aplicação com o Maven. -->
   <build>
     <plugins>
       <plugin>

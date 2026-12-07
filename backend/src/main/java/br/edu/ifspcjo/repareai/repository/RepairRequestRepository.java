@@ -1,3 +1,4 @@
+// Consulta pedidos do morador e aplica os filtros no banco de dados.
 package br.edu.ifspcjo.repareai.repository;
 
 import java.time.LocalDate;
@@ -13,8 +14,10 @@ import br.edu.ifspcjo.repareai.domain.model.RepairRequest;
 
 public interface RepairRequestRepository extends JpaRepository<RepairRequest, Long> {
 
+    // Consulta um único pedido usando tanto o ID quanto o e-mail do dono.
     Optional<RepairRequest> findByIdAndRequesterEmail(long id, String email);
 
+    // Ignora filtros ausentes, inclui as datas limite e ordena os pedidos mais recentes primeiro.
     @Query("""
             select request from RepairRequest request join fetch request.requester requester
             where requester.email = :email

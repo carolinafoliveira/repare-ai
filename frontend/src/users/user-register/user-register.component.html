@@ -1,9 +1,12 @@
+<!-- Organiza os campos de cadastro e apresenta as mensagens de validação. -->
 <div class="container">
   <div class="col-lg-6 offset-lg-3 col-sm-12">
 
+    <!-- O ngForm acompanha a validade dos controles e chama save quando a pessoa envia o cadastro. -->
     <form #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
       <h1 class="text-center">Cadastre-se</h1>
 
+      <!-- O nome atualiza o objeto user. As mensagens mostram ausência de valor ou quantidade insuficiente de caracteres. -->
       <div class="mb-2">
         <label for="name">Nome completo*</label>
         <input type="text" name="name" id="name" class="form-control"
@@ -14,6 +17,7 @@
           text="Mínimo de {{ name.errors?.['minlength']?.requiredLength }} caracteres. Você digitou apenas {{ name.errors?.['minlength']?.actualLength }}"></app-message>
       </div>
 
+      <!-- O campo de e-mail usa a validação do Angular e exibe a mensagem associada ao erro. -->
       <div class="mb-2">
         <label for="email">E-mail*</label>
         <input type="email" name="email" id="email" class="form-control"
@@ -22,6 +26,7 @@
         <app-message [control]="email" error="email" text="Informe um e-mail válido"></app-message>
       </div>
 
+      <!-- A senha fica mascarada e deve ter pelo menos oito caracteres. -->
       <div class="mb-2">
         <label for="password">Senha* (mínimo de 8 caracteres)</label>
         <input type="password" name="password" id="password" class="form-control"
@@ -31,6 +36,7 @@
           text="Mínimo de {{ password.errors?.['minlength']?.requiredLength }} caracteres. Você digitou apenas {{ password.errors?.['minlength']?.actualLength }}"></app-message>
       </div>
 
+      <!-- A confirmação é um campo separado. O componente compara os dois valores antes de enviar. -->
       <div class="mb-2">
         <label for="passwordConfirmation">Confirme a senha*</label>
         <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control"
@@ -42,6 +48,7 @@
         }
       </div>
 
+      <!-- O seletor nativo retorna uma data que o modelo converte para o formato da API. -->
       <div class="mb-2">
         <label for="birthDate">Data de Nascimento*</label>
         <input type="date" name="birthDate" id="birthDate" class="form-control"
@@ -50,6 +57,7 @@
           text="Informe a data de nascimento"></app-message>
       </div>
 
+      <!-- Cada opção de gênero mostra um rótulo e grava o código correspondente. -->
       <div class="mb-2">
         <label for="gender">Gênero*</label>
         <select name="gender" id="gender" class="form-select"
@@ -63,6 +71,7 @@
           text="Selecione o gênero"></app-message>
       </div>
 
+      <!-- O bairro é obrigatório e fica no mesmo modelo enviado ao backend. -->
       <div class="mb-2">
         <label for="neighborhood">Bairro*</label>
         <input type="text" name="neighborhood" id="neighborhood" class="form-control"
@@ -70,6 +79,7 @@
         <app-message [control]="neighborhood" error="required" text="Informe seu bairro"></app-message>
       </div>
 
+      <!-- O perfil informa se a conta é de morador ou de prestador. -->
       <div class="mb-2">
         <label for="profile">Perfil*</label>
         <select name="profile" id="profile" class="form-select"
@@ -83,6 +93,7 @@
           text="Selecione Morador ou Prestador"></app-message>
       </div>
 
+      <!-- O campo de nome de divulgação só aparece quando o perfil é Prestador. -->
       @if (user.profile === 'PRESTADOR') {
         <div class="mb-2">
           <label for="displayName">Nome de divulgação</label>
@@ -91,6 +102,7 @@
         </div>
       }
 
+      <!-- O botão é desabilitado durante o envio. Cancelar volta à página de login. -->
       <div class="mb-2">
         <button type="submit" class="btn btn-primary" [disabled]="saving">
           {{ saving ? 'Salvando…' : 'Salvar' }}

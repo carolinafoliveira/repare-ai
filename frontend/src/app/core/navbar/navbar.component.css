@@ -1,3 +1,4 @@
+/* Estiliza a navegação, o link ativo e o menu do perfil em diferentes larguras. */
 :host {
   position: relative;
   z-index: 1;
@@ -5,6 +6,7 @@
   font-family: var(--repare-body-font);
 }
 
+/* Define a base visual da barra de navegação. */
 .navbar {
   padding: 0.625rem 0;
   background: var(--repare-white);
@@ -14,6 +16,7 @@
   --bs-navbar-active-color: var(--repare-dark-green);
 }
 
+/* Alinha logotipo, links e perfil no contêiner da barra. */
 .navbar-layout {
   display: flex;
   flex-wrap: inherit;
@@ -24,6 +27,7 @@
   margin-inline: auto;
 }
 
+/* Ajusta a marca e o tamanho da imagem sem misturá-los com os links internos. */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -75,6 +79,7 @@
   background: var(--repare-off-white);
 }
 
+/* Destaca o link cuja rota está ativa. */
 .nav-link.active {
   background: rgba(var(--repare-lime-rgb), 0.4);
 }
@@ -85,6 +90,7 @@
   color: var(--repare-dark-green);
 }
 
+/* O menu de perfil reúne o controle de abrir, o nome da conta e a ação Sair. */
 .profile-menu {
   position: relative;
   max-width: 100%;
@@ -121,6 +127,7 @@
   font-size: 0.7rem;
 }
 
+/* O estado open muda a direção da seta. */
 .profile-menu[open] .profile-chevron {
   transform: rotate(180deg);
 }
@@ -133,11 +140,13 @@
   color: var(--repare-dark-green);
 }
 
+/* Desenha o contorno de foco dos controles acessíveis pelo teclado. */
 :where(a, button, summary):focus-visible {
   outline: 2px solid var(--repare-purple);
   outline-offset: 2px;
 }
 
+/* Em telas largas, a navegação expande e o menu do perfil pode ficar posicionado abaixo do resumo. */
 @media (min-width: 992px) {
   .navbar-brand {
     padding-inline-end: 1rem;
@@ -154,6 +163,7 @@
   }
 }
 
+/* Em telas menores, os links e o perfil são ajustados ao menu recolhível. */
 @media (max-width: 991.98px) {
   .navbar-collapse {
     padding-bottom: 0.5rem;
@@ -166,6 +176,7 @@
   }
 }
 
+/* Desliga as transições da navegação para quem prefere movimento reduzido. */
 @media (prefers-reduced-motion: reduce) {
   .nav-link,
   .profile-summary,

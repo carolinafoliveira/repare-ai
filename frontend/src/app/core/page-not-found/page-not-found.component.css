@@ -1,3 +1,5 @@
+/* Organiza a apresentação da página de endereço inexistente. */
+/* A regra :host estiliza o próprio elemento Angular da tela de endereço inexistente. */
 :host {
   display: block;
 }

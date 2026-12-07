@@ -1,11 +1,16 @@
+<!-- Reúne o menu da sessão, os alertas, a tela escolhida pelo roteador e o rodapé. -->
+<!-- O menu principal só é renderizado depois da autenticação. -->
 @if (auth.isAuthenticated) {
   <app-navbar></app-navbar>
 }
 
+<!-- Os alertas ficam na estrutura compartilhada e podem aparecer em qualquer rota. -->
 <app-alert></app-alert>
 
 <main>
+  <!-- O roteador monta o componente da rota atual nesta posição. -->
   <router-outlet></router-outlet>
 </main>
 
+<!-- O rodapé faz parte da estrutura de todas as telas. -->
 <app-footer></app-footer>

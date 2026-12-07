@@ -1,3 +1,6 @@
+<!-- Exibe a mensagem de validação quando o controle atende à condição de erro. -->
+<!-- A condição exige que o campo já tenha sido tocado e contenha o erro configurado. -->
 @if (hasError()) {
+  <!-- A classe d-block torna visível a mensagem de validação gerada pelo componente. -->
   <div class="invalid-feedback d-block">{{ text }}</div>
 }

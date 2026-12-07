@@ -1,7 +1,10 @@
+<!-- Apresenta a identificação do projeto e o formulário de login. -->
 <div class="login-page">
+  <!-- As formas são enfeites e ficam ocultas para leitores de tela por aria-hidden. -->
   <div class="login-decoration login-decoration-top" aria-hidden="true"></div>
   <div class="login-decoration login-decoration-bottom" aria-hidden="true"></div>
 
+  <!-- O cabeçalho mostra a marca antes do cartão com o formulário. -->
   <header class="login-brand">
     <img src="imagens/logo.v2.png" alt="" width="176" height="176">
     <h1>Repare <span>Aí</span></h1>
@@ -14,7 +17,9 @@
       <p>Acesse a plataforma para solicitar ou oferecer serviços de conserto.</p>
     </header>
 
+    <!-- O ngForm acompanha os campos. O evento ngSubmit chama login. -->
     <form #f="ngForm" (ngSubmit)="login()">
+      <!-- O campo atualiza o e-mail usado no login e tem mensagens para valor ausente ou inválido. -->
       <div class="login-field">
         <label for="email">E-mail</label>
         <div class="login-input">
@@ -30,6 +35,7 @@
         </div>
       </div>
 
+      <!-- O tipo do campo alterna entre password e text. O botão é do tipo button para não enviar o formulário. -->
       <div class="login-field">
         <label for="password">Senha</label>
         <div class="login-input">
@@ -44,17 +50,20 @@
             <i class="bi" [class.bi-eye]="!passwordVisible" [class.bi-eye-slash]="passwordVisible" aria-hidden="true"></i>
           </button>
         </div>
+        <!-- A mensagem de senha ausente aparece conforme o estado do controle Angular. -->
         <div id="login-password-error" class="login-error" aria-live="polite">
           <app-message [control]="passwordField" error="required" text="Informe a senha"></app-message>
         </div>
       </div>
 
+      <!-- Entrar só fica habilitado quando o formulário está válido. -->
       <button type="submit" class="login-action login-submit" [disabled]="f.invalid">
         Entrar <i class="bi bi-arrow-right" aria-hidden="true"></i>
       </button>
 
       <div class="login-divider">ou</div>
 
+      <!-- A navegação para criar conta usa o roteador. A opção de sair aparece quando já há sessão. -->
       <a routerLink="/users/new" class="login-action login-register">
         <i class="bi bi-person-plus" aria-hidden="true"></i> Criar conta
       </a>

@@ -1,3 +1,4 @@
+// Recebe e-mail e senha, solicita a autenticação ao Spring Security e devolve o token.
 package br.edu.ifspcjo.repareai.api;
 
 import jakarta.validation.Valid;
@@ -25,6 +26,7 @@ public class AuthResource {
         this.tokenService = tokenService;
     }
 
+    // @RequestBody lê o JSON e @Valid verifica os campos antes de enviar as credenciais ao AuthenticationManager.
     @PostMapping("/login")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         Authentication authentication = authenticationManager.authenticate(
@@ -32,9 +34,11 @@ public class AuthResource {
         return tokenService.generateToken(authentication);
     }
 
+    // O e-mail precisa ser preenchido e válido. A senha precisa ser preenchida.
     public record LoginRequest(@NotBlank @Email String email, @NotBlank String password) {
     }
 
+    // A resposta transporta o JWT, seu tipo, o prazo de validade e os dados básicos da conta.
     public record LoginResponse(
             String accessToken,
             String tokenType,

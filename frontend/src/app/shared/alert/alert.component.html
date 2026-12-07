@@ -1,7 +1,11 @@
+<!-- Exibe as mensagens globais e o botão para dispensá-las. -->
 @if (messageService.messages.length > 0) {
+  <!-- O tipo da mensagem escolhe a variante visual do Bootstrap e role alert anuncia o conteúdo. -->
   <div class="alert alert-{{ messageService.type }} alert-dismissible" role="alert">
+    <!-- O botão fecha o alerta limpando as mensagens no serviço. -->
     <button type="button" class="btn-close" aria-label="Fechar"
       (click)="messageService.clear()"></button>
+    <!-- O laço exibe cada erro quando a API devolve mais de uma mensagem. -->
     @for (message of messageService.messages; track message) {
       <div>{{ message }}</div>
     }

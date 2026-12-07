@@ -1,9 +1,11 @@
+// Gerencia o login, a leitura do JWT e a sessão local da aba do navegador.
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { API_BASE_URL } from '../core/api';
 
+// Define o contrato retornado pelo endpoint de login.
 export interface LoginResponse {
   accessToken: string;
   tokenType: 'Bearer';
@@ -13,6 +15,7 @@ export interface LoginResponse {
   profile: 'MORADOR' | 'PRESTADOR';
 }
 
+// Define os campos do JWT que o Angular consulta para identificar a sessão.
 export interface JwtPayload {
   sub: string;
   name: string;
@@ -29,10 +32,12 @@ export class AuthService {
   private readonly loginUrl = `${API_BASE_URL}/auth/login`;
   private payload: JwtPayload | null = null;
 
+  // Tenta recuperar uma sessão existente assim que o serviço é instanciado.
   constructor(private readonly http: HttpClient) {
     this.loadToken();
   }
 
+  // Envia as credenciais e salva o token após receber o retorno da API.
   login(email: string, password: string): Promise<LoginResponse> {
     return firstValueFrom(this.http.post<LoginResponse>(this.loginUrl, { email, password }))
       .then(response => {
@@ -41,6 +46,7 @@ export class AuthService {
       });
   }
 
+  // Recupera o token da sessão da aba e descarta credenciais inválidas ou vencidas.
   get accessToken(): string | null {
     const token = sessionStorage.getItem(this.tokenKey);
     if (!token) {
@@ -58,6 +64,7 @@ export class AuthService {
     return token;
   }
 
+  // Examina o prazo armazenado para identificar uma sessão expirada antes do redirecionamento.
   get isStoredTokenExpired(): boolean {
     const token = sessionStorage.getItem(this.tokenKey);
     if (!token) {
@@ -68,6 +75,7 @@ export class AuthService {
     return !payload || payload.exp * 1000 <= Date.now();
   }
 
+  // A leitura do payload revalida o token salvo antes de retornar a identidade.
   get jwtPayload(): JwtPayload | null {
     void this.accessToken;
     return this.payload;
@@ -77,6 +85,7 @@ export class AuthService {
     return this.accessToken !== null;
   }
 
+  // As verificações de permissão usam a lista de autorizações da sessão atual.
   hasPermission(permission: string): boolean {
     return this.jwtPayload?.authorities.includes(permission) ?? false;
   }
@@ -85,6 +94,7 @@ export class AuthService {
     return permissions.some(permission => this.hasPermission(permission));
   }
 
+  // Remove a cópia persistida na aba e limpa os dados em memória.
   logout(): void {
     sessionStorage.removeItem(this.tokenKey);
     this.payload = null;
@@ -94,6 +104,7 @@ export class AuthService {
     void this.accessToken;
   }
 
+  // Salva o JWT na sessão da aba após validar se ele pode ser lido.
   private storeToken(token: string): void {
     const payload = this.decodeToken(token);
     if (!payload || payload.exp * 1000 <= Date.now()) {
@@ -104,6 +115,7 @@ export class AuthService {
     this.payload = payload;
   }
 
+  // Lê os campos usados pelo Angular. A assinatura é validada pelo servidor.
   private decodeToken(token: string): JwtPayload | null {
     try {
       const payloadPart = token.split('.')[1];

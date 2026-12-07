@@ -1,3 +1,4 @@
+// Gerencia os dados do formulário, a confirmação da senha e o cadastro.
 import { Component } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -20,8 +21,10 @@ import { MessageComponent } from '../../app/shared/message/message.component';
 })
 export class UserRegisterComponent {
 
+  // O objeto user recebe os campos vinculados pelo ngModel.
   user = new User();
 
+  // Os rótulos aparecem no formulário e os códigos correspondem aos valores aceitos pelo Java.
   genders = [
     { label: 'Masculino', value: 'MASCULINO' },
     { label: 'Feminino', value: 'FEMININO' },
@@ -34,6 +37,7 @@ export class UserRegisterComponent {
     { label: 'Prestador', value: 'PRESTADOR' }
   ];
 
+  // A confirmação serve à comparação local. O estado saving indica que existe um envio em andamento.
   passwordConfirmation = '';
   saving = false;
 
@@ -44,6 +48,7 @@ export class UserRegisterComponent {
     private readonly router: Router
   ) {}
 
+  // O envio confere a validade, a confirmação da senha e se já há outra operação em andamento.
   save(form: NgForm): void {
     if (this.saving) {
       return;
@@ -53,6 +58,7 @@ export class UserRegisterComponent {
       return;
     }
 
+    // O formulário entra em estado de envio até o serviço resolver ou rejeitar o cadastro.
     this.saving = true;
     this.userService.add(this.user)
       .then(async () => {
@@ -63,6 +69,7 @@ export class UserRegisterComponent {
       .finally(() => this.saving = false);
   }
 
+  // Compara a confirmação digitada com a senha no modelo.
   passwordsMatch(): boolean {
     return this.user.password === this.passwordConfirmation;
   }

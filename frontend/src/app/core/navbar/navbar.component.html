@@ -1,16 +1,20 @@
+<!-- Mostra os links autorizados e o menu da conta autenticada. -->
 <nav class="navbar navbar-expand-lg" aria-label="Menu principal">
   <div class="navbar-layout">
+    <!-- O logotipo leva ao painel. Ao seguir um link, o menu recolhido é fechado. -->
     <a class="navbar-brand" routerLink="/home" aria-label="Repare Aí — Painel inicial" (click)="menuExpanded = false">
       <img class="navbar-logo" src="imagens/logo.v2.png" alt="" width="64" height="64">
       <span>Repare <span class="brand-accent">Aí</span></span>
     </a>
 
+    <!-- O botão alterna o menu em telas pequenas e comunica o estado expandido por aria-expanded. -->
     <button class="navbar-toggler" type="button" aria-controls="navbarContent"
       [attr.aria-expanded]="menuExpanded" [attr.aria-label]="menuExpanded ? 'Fechar menu' : 'Abrir menu'"
       (click)="toggleMenu()">
       <i class="bi bi-list" aria-hidden="true"></i>
     </button>
 
+    <!-- A classe show é vinculada ao estado do componente. routerLinkActive destaca a página atual. -->
     <div class="collapse navbar-collapse" id="navbarContent" [class.show]="menuExpanded">
       <ul class="navbar-nav me-lg-auto">
         <li class="nav-item">
@@ -19,6 +23,7 @@
             Painel inicial
           </a>
         </li>
+        <!-- Os links de consulta e cadastro têm verificações independentes de permissão. -->
         @if (auth.hasPermission(searchPermission)) {
           <li class="nav-item">
             <a class="nav-link" routerLink="/repair-requests" routerLinkActive="active" ariaCurrentWhenActive="page"
@@ -37,12 +42,14 @@
         }
       </ul>
 
+      <!-- Details e summary abrem o menu de perfil. Escape fecha o menu e devolve foco ao controle. -->
       <details class="profile-menu" #profileMenu (keydown.escape)="profileMenu.open = false; profileSummary.focus()">
         <summary class="profile-summary" #profileSummary>
           <span class="profile-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
           <span class="profile-name">{{ auth.jwtPayload?.name }}</span>
           <i class="bi bi-chevron-down profile-chevron" aria-hidden="true"></i>
         </summary>
+        <!-- A ação Sair encerra a sessão e o componente navega ao login. -->
         <button type="button" class="profile-logout"
           (click)="profileMenu.open = false; menuExpanded = false; logout()">
           <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sair

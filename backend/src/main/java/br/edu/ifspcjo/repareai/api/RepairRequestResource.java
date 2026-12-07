@@ -1,3 +1,4 @@
+// Expõe os endpoints de solicitações. Cada operação exige a permissão correspondente e usa a identidade autenticada.
 package br.edu.ifspcjo.repareai.api;
 
 import java.time.LocalDate;
@@ -37,6 +38,7 @@ public class RepairRequestResource {
         this.requests = requests;
     }
 
+    // A listagem aceita categoria e datas opcionais. Authentication fornece o e-mail do morador ao serviço.
     @GetMapping
     @PreAuthorize("hasAuthority('ROLE_SEARCH_REPAIR_REQUEST')")
     public List<RepairRequestResponse> filter(
@@ -47,14 +49,17 @@ public class RepairRequestResource {
         return requests.filter(authentication.getName(), category, initialDate, finalDate);
     }
 
+    // A variável de caminho id identifica o pedido, e o serviço restringe a busca ao dono.
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_SEARCH_REPAIR_REQUEST')")
     public RepairRequestResponse findById(@PathVariable long id, Authentication authentication) {
         return requests.findById(id, authentication.getName());
     }
 
+    // Atende ao mesmo endereço de cadastro quando o navegador envia apenas os campos de texto.
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
+    // O retorno 201 indica criação. A validação do DTO ocorre antes de salvar.
     @PreAuthorize("hasAuthority('ROLE_REGISTER_REPAIR_REQUEST')")
     public RepairRequestResponse create(@Valid @RequestBody RepairRequestInput request, Authentication authentication) {
         return requests.create(request, authentication.getName());
@@ -64,6 +69,7 @@ public class RepairRequestResource {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasAuthority('ROLE_REGISTER_REPAIR_REQUEST')")
+    // A parte request tem o JSON e photos pode conter vários arquivos. Quando a parte de fotos está ausente, o serviço recebe uma lista vazia.
     public RepairRequestResponse createWithPhotos(@Valid @RequestPart("request") RepairRequestInput request,
             @RequestPart(value = "photos", required = false) List<MultipartFile> photos,
             Authentication authentication) {
@@ -77,13 +83,16 @@ public class RepairRequestResource {
         return requests.photos(id, authentication.getName());
     }
 
+    // Atualiza os campos textuais de um pedido existente.
     @PutMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_REGISTER_REPAIR_REQUEST')")
+    // A edição recebe a identificação do pedido na URL e os novos campos no JSON.
     public RepairRequestResponse update(@PathVariable long id, @Valid @RequestBody RepairRequestInput request,
             Authentication authentication) {
         return requests.update(id, request, authentication.getName());
     }
 
+    // A exclusão exige permissão de remoção e devolve 204 sem corpo quando termina com sucesso.
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @PreAuthorize("hasAuthority('ROLE_REMOVE_REPAIR_REQUEST')")

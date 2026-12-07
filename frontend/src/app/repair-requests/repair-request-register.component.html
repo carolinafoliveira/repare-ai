@@ -1,5 +1,7 @@
+<!-- Liga os campos e o seletor de fotos ao componente que valida e envia a solicitação. -->
 <div class="repare-page-surface register-page">
   <div class="register-content">
+    <!-- Cabeçalho apresenta a ação e usa o ícone de chave como decoração. -->
     <header class="register-header">
       <span class="register-icon"><i class="bi bi-wrench" aria-hidden="true"></i></span>
       <div>
@@ -8,20 +10,25 @@
       </div>
     </header>
 
+    <!-- A referência #form dá acesso ao NgForm. O ngSubmit chama save e aria-busy indica o envio em andamento. -->
     <form #form="ngForm" class="register-card" (ngSubmit)="save(form)" [attr.aria-busy]="saving">
+      <!-- O fieldset desabilita a edição enquanto o servidor processa o pedido. -->
       <fieldset [disabled]="saving" class="register-fields">
+        <!-- O ngModel sincroniza o nome com request.itemName. O campo aceita até 120 caracteres e exige pelo menos um caractere além de espaços. -->
         <div>
           <label for="itemName" class="form-label"><i class="bi bi-tag" aria-hidden="true"></i> Nome do item</label>
           <input id="itemName" name="itemName" class="form-control" [(ngModel)]="request.itemName" #itemName="ngModel"
             placeholder="Ex.: Bicicleta, liquidificador, cadeira..." required maxlength="120" pattern="(.|\s)*\S(.|\s)*"
             [attr.aria-invalid]="itemName.touched && itemName.invalid"
             [attr.aria-describedby]="itemName.touched && itemName.invalid ? 'item-name-error' : null">
+          <!-- A referência itemName permite exibir a mensagem do erro específico. A região aria-live anuncia as mudanças. -->
           <div id="item-name-error" aria-live="polite">
             <app-message [control]="itemName" error="required" text="Informe o nome do item"></app-message>
             <app-message [control]="itemName" error="pattern" text="Informe o nome do item"></app-message>
           </div>
         </div>
 
+        <!-- O select grava o código da categoria. O @for mostra o rótulo correspondente de cada opção. -->
         <div>
           <label for="category" class="form-label"><i class="bi bi-list-ul" aria-hidden="true"></i> Categoria</label>
           <select id="category" name="category" class="form-select" [(ngModel)]="request.category" #category="ngModel"
@@ -37,6 +44,7 @@
           </div>
         </div>
 
+        <!-- A descrição é obrigatória e tem limite de 1.000 caracteres. O pattern rejeita uma descrição composta apenas de espaços. -->
         <div>
           <label for="description" class="form-label">
             <i class="bi bi-file-text" aria-hidden="true"></i> Descrição do problema
@@ -52,6 +60,7 @@
           </div>
         </div>
         <!-- Campo opcional para selecionar as fotos da solicitação. -->
+        <!-- O seletor de arquivos permite várias imagens e sugere ao navegador os três formatos aceitos. O evento change entrega os arquivos ao componente. -->
         <div>
           <label for="repairImages" class="form-label">
             <i class="bi bi-paperclip" aria-hidden="true"></i> Fotos do item
@@ -59,6 +68,7 @@
           <input id="repairImages" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" multiple
             (change)="onFilesSelected($event)" aria-describedby="repairImagesHelp">
           <div id="repairImagesHelp" class="form-text">Opcional. Até 5 fotos JPEG, PNG ou WebP, com até 2 MB cada.</div>
+          <!-- Mostra a mensagem de validação ou os nomes das imagens selecionadas conforme o estado do componente. -->
           @if (photoError) {
             <div class="text-danger" role="alert">{{ photoError }}</div>
           }
@@ -67,6 +77,7 @@
           }
         </div>
         
+        <!-- O formulário só permite salvar se os campos e as fotos estiverem válidos. O link Voltar usa a rota escolhida pela permissão de consulta. -->
         <div class="register-actions">
           <button type="submit" class="btn btn-primary register-button" [disabled]="form.invalid || saving || !!photoError">
             <i class="bi bi-floppy" aria-hidden="true"></i> {{ saving ? 'Salvando…' : 'Salvar' }}

@@ -1,3 +1,5 @@
+/* Organiza o filtro, os resultados e os estados visuais da lista de solicitações. */
+/* O elemento hospedeiro usa flex para acompanhar o espaço disponível da página. */
 :host {
   display: flex;
   flex: 1;
@@ -11,10 +13,12 @@
   padding-block: clamp(1.25rem, 4dvh, 2.75rem) clamp(2rem, 7dvh, 4.5rem);
 }
 
+/* A sombra deslocada dá à forma de canto uma segunda camada colorida. */
 .requests-page::before {
   box-shadow: 1rem 0.65rem 0 rgba(var(--repare-lime-rgb), 0.3);
 }
 
+/* Limita e centraliza a largura do conteúdo da lista. */
 .requests-content {
   display: grid;
   gap: clamp(1.25rem, 3dvh, 2rem);
@@ -30,6 +34,7 @@
   align-items: center;
 }
 
+/* O cabeçalho separa título e ação de cadastro. */
 .requests-header {
   justify-content: space-between;
   gap: 1rem;
@@ -56,6 +61,7 @@
   color: var(--requests-muted);
 }
 
+/* O pseudo-elemento acrescenta um traço decorativo junto à descrição. */
 .requests-header p::before {
   display: block;
   width: 3rem;
@@ -82,6 +88,7 @@
   font-size: 1.4rem;
 }
 
+/* Os cartões dão a mesma aparência aos filtros e aos resultados. */
 .requests-card {
   min-width: 0;
   border: 1px solid var(--requests-border);
@@ -94,6 +101,7 @@
   padding: clamp(1rem, 3vw, 1.5rem);
 }
 
+/* A grade mantém categoria e datas alinhadas em colunas. */
 .filter-fields {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -109,6 +117,7 @@
   font-weight: 700;
 }
 
+/* Os campos compartilham a aparência e ganham marcações de foco ou erro. */
 .filter-fields :is(.form-control, .form-select) {
   width: 100%;
   min-height: 48px;
@@ -131,6 +140,7 @@
   color: var(--repare-purple);
 }
 
+/* O grupo de ações mantém Filtrar e Limpar juntos. */
 .filter-actions {
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -147,6 +157,7 @@
   transition: background-color 250ms ease, filter 250ms ease;
 }
 
+/* As ações têm estilos próprios e recebem indicação de foco pelo teclado. */
 .requests-new {
   flex: none;
   min-height: 48px;
@@ -178,6 +189,7 @@
   outline-offset: 3px;
 }
 
+/* Usa o mesmo alinhamento para carregamento, falha e ausência de resultados. */
 .results-message {
   display: grid;
   min-height: 9rem;
@@ -201,6 +213,7 @@
   font-size: clamp(1.125rem, 3vw, 1.35rem);
 }
 
+/* A ilustração combina ícones e pseudo-elementos para compor o estado vazio. */
 .empty-illustration {
   position: relative;
   width: 5rem;
@@ -235,10 +248,12 @@
   font-size: 1.25rem;
 }
 
+/* O contêiner permite rolar a tabela em telas menores. */
 .table-responsive {
   border-radius: inherit;
 }
 
+/* A tabela define o espaçamento das células e diferencia cabeçalho e linhas do corpo. */
 .requests-table {
   min-width: 34rem;
   margin: 0;
@@ -264,6 +279,7 @@
   background: var(--repare-soft-green);
 }
 
+/* Em telas estreitas, o cabeçalho e os campos se reorganizam no espaço disponível. */
 @media (max-width: 700px) {
   .requests-header {
     flex-direction: column;
@@ -275,6 +291,7 @@
   }
 }
 
+/* Desativa a transição dos botões para quem prefere movimento reduzido. */
 @media (prefers-reduced-motion: reduce) {
   .requests-button {
     transition: none;

@@ -1,3 +1,5 @@
+/* Estiliza o alerta que aparece na estrutura global da aplicação. */
+/* O seletor :host aplica a regra ao elemento que envolve o alerta. */
 :host {
   display: block;
 }

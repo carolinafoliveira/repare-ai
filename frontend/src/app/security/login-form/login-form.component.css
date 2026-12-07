@@ -1,3 +1,4 @@
+/* Estiliza a página de login, os campos e as formas decorativas. */
 :host {
   display: flex;
   flex: 1;
@@ -8,6 +9,7 @@
   --login-control-height: 46px;
 }
 
+/* Centraliza o conteúdo e recorta as formas decorativas que passam das bordas. */
 .login-page {
   position: relative;
   isolation: isolate;
@@ -24,6 +26,7 @@
   font-family: var(--repare-body-font);
 }
 
+/* A decoração usa elementos posicionados em relação à página e raios diferentes para formar um contorno irregular. */
 .login-decoration {
   position: absolute;
   z-index: -1;
@@ -33,6 +36,7 @@
   border-radius: 37% 63% 68% 32% / 50% 44% 56% 50%;
 }
 
+/* Repete o contorno deslocado para criar uma segunda camada atrás da forma. */
 .login-decoration::after {
   position: absolute;
   inset: 13% -14% -13% 14%;
@@ -43,6 +47,7 @@
   opacity: 0.25;
 }
 
+/* Posiciona a forma roxa além do canto superior esquerdo para mostrar apenas parte dela. */
 .login-decoration-top {
   top: 0;
   left: 0;
@@ -50,6 +55,7 @@
   transform: translate(-53%, -62%) rotate(27deg);
 }
 
+/* Posiciona a forma verde além do canto inferior direito. */
 .login-decoration-bottom {
   right: 0;
   bottom: 0;
@@ -58,6 +64,7 @@
 }
 
 .login-brand,
+/* Mantém a marca e a apresentação do formulário alinhadas. */
 .login-intro {
   text-align: center;
 }
@@ -92,6 +99,7 @@
   font-size: 0.875rem;
 }
 
+/* Delimita o cartão com dimensões, espaçamento, fundo e bordas. */
 .login-card {
   width: 100%;
   max-width: 460px;
@@ -120,6 +128,7 @@
   font-weight: 600;
 }
 
+/* O contêiner reúne ícone, campo e botão na mesma linha. */
 .login-input {
   display: flex;
   align-items: center;
@@ -130,11 +139,13 @@
   border-radius: 0.75rem;
 }
 
+/* Destaca o grupo inteiro quando algum controle interno recebe foco. */
 .login-input:focus-within {
   border-color: var(--repare-purple);
   box-shadow: 0 0 0 3px rgba(var(--repare-purple-rgb), 0.12);
 }
 
+/* O campo interno ocupa o espaço restante e usa o contorno visual do contêiner. */
 .login-input input {
   flex: 1;
   min-width: 0;
@@ -154,6 +165,7 @@
   color: inherit;
 }
 
+/* O botão de mostrar senha tem área de clique e estado de hover próprios. */
 .password-toggle {
   display: grid;
   min-width: 2.5rem;
@@ -167,6 +179,7 @@
   background: var(--repare-off-white);
 }
 
+/* Compartilha tamanho e alinhamento das duas ações principais. */
 .login-action {
   display: flex;
   align-items: center;
@@ -181,6 +194,7 @@
   transition: background-color 160ms ease, filter 160ms ease;
 }
 
+/* Define a aparência de Entrar e diferencia os estados habilitado e desabilitado. */
 .login-submit {
   border: 0;
   background: linear-gradient(115deg, var(--login-green), var(--repare-dark-green));
@@ -207,6 +221,7 @@
   color: var(--repare-purple);
 }
 
+/* Compõe o separador com o texto e traços desenhados por pseudo-elementos. */
 .login-divider {
   display: flex;
   align-items: center;
@@ -234,6 +249,7 @@
   outline-offset: 3px;
 }
 
+/* Quando há pouca altura, reduz medidas para acomodar o formulário. */
 @media (max-height: 700px) {
   :host {
     --login-control-height: 44px;
@@ -252,6 +268,7 @@
   }
 }
 
+/* Em telas largas e baixas, reorganiza a marca para aproveitar melhor o espaço. */
 @media (min-width: 768px) and (max-height: 800px) {
   .login-brand {
     display: grid;
@@ -276,6 +293,7 @@
   }
 }
 
+/* Desliga as transições dos botões para quem prefere movimento reduzido. */
 @media (prefers-reduced-motion: reduce) {
   .login-action {
     transition: none;

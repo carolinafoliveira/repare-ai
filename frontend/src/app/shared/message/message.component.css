@@ -1,3 +1,5 @@
+/* Estiliza as mensagens de validação próximas aos campos. */
+/* O seletor :host aplica a regra ao elemento Angular que envolve a mensagem de campo. */
 :host {
   display: block;
 }

@@ -1,3 +1,4 @@
+// Expõe o cadastro público e as consultas de conta protegidas por permissões.
 package br.edu.ifspcjo.repareai.api;
 
 import java.util.List;
@@ -27,18 +28,21 @@ public class UserResource {
         this.userService = userService;
     }
 
+    // A listagem de todas as contas exige a permissão de administrador.
     @GetMapping
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     public List<UserResponse> list() {
         return userService.findAll();
     }
 
+    // O cadastro recebe JSON validado e devolve 201 quando a conta é criada.
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UserResponse create(@Valid @RequestBody UserRegistrationRequest request) {
         return userService.save(request);
     }
 
+    // Esta operação exige ROLE_USER e busca o identificador indicado na URL.
     @GetMapping("/{id}")
     @PreAuthorize("hasAuthority('ROLE_USER')")
     public UserResponse findById(@PathVariable Long id) {

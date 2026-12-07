@@ -1,3 +1,4 @@
+// Exercita os endpoints com o Spring e o banco de teste. As transações revertem os dados de cada cenário.
 package br.edu.ifspcjo.repareai.api;
 
 import static java.util.Objects.requireNonNull;
@@ -55,6 +56,7 @@ class UserResourceIntegrationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    // Confere o cadastro, o perfil devolvido e o armazenamento da senha em hash, além das permissões de consulta.
     @Test
     void registersAndReturnsUserWithoutPassword() throws Exception {
         MvcResult result = mockMvc.perform(post("/api/users")
@@ -86,6 +88,7 @@ class UserResourceIntegrationTest {
         assertTrue(passwordEncoder.matches("senha-segura-123", storedPassword));
     }
 
+    // Repete o mesmo e-mail com letras maiúsculas para verificar que a duplicidade independe da caixa.
     @Test
     void rejectsDuplicateEmailWithoutReturningPassword() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -100,6 +103,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$[0].userMessage").value("E-mail já cadastrado"));
     }
 
+    // Consulta um ID inexistente com token válido e espera 404.
     @Test
     void returnsNotFoundForUnknownUser() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -113,6 +117,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$[0].userMessage").value("Usuário não encontrado"));
     }
 
+    // Envia cadastro incompleto para verificar o retorno de validação dos campos.
     @Test
     void validatesRequiredFields() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -122,6 +127,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$[0].userMessage").exists());
     }
 
+    // Usa uma data futura e espera rejeição do cadastro.
     @Test
     void rejectsFutureBirthDate() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -131,6 +137,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$[0].userMessage").value("A data de nascimento deve estar no passado"));
     }
 
+    // Simula a requisição OPTIONS que o navegador envia antes de uma chamada entre origens.
     @Test
     void allowsAngularCorsPreflight() throws Exception {
         mockMvc.perform(options("/api/users")
@@ -141,6 +148,7 @@ class UserResourceIntegrationTest {
                 .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:4200"));
     }
 
+    // Confirma que um endpoint protegido rejeita uma chamada sem token.
     @Test
     void requiresAuthenticationForProtectedEndpoints() throws Exception {
         mockMvc.perform(get("/api/users"))
@@ -148,6 +156,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$.userMessage").value("Usuário e/ou senha inválidos"));
     }
 
+    // Tenta entrar com credenciais incorretas e espera 401.
     @Test
     void rejectsIncorrectLoginCredentials() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -162,6 +171,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$.userMessage").value("Usuário e/ou senha inválidos"));
     }
 
+    // Concede a permissão de administrador à conta de teste e verifica a listagem.
     @Test
     void adminCanListUsersAfterLogin() throws Exception {
         mockMvc.perform(post("/api/users")
@@ -179,6 +189,7 @@ class UserResourceIntegrationTest {
                 .andExpect(jsonPath("$[0].email").value("admin@example.com"));
     }
 
+    // Faz login pelo endpoint e extrai o token para simular chamadas autenticadas.
     private String loginToken(String email, String password) throws Exception {
         MvcResult result = mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON_VALUE)
@@ -190,6 +201,7 @@ class UserResourceIntegrationTest {
                 .get("accessToken").asText();
     }
 
+    // Cria pedidos de moradores distintos e exercita filtro e operações restritas ao dono.
     @Test
     void managesAndFiltersOnlyTheAuthenticatedResidentsRequests() throws Exception {
         String owner = registerResident("morador-a@example.com");
@@ -226,6 +238,7 @@ class UserResourceIntegrationTest {
         mockMvc.perform(delete(path, id).header("Authorization", owner)).andExpect(status().isNotFound());
     }
 
+    // Verifica que o perfil de prestador não consegue cadastrar pedidos.
     @Test
     void rejectsRepairRequestFromProviderAccount() throws Exception {
         String email = "prestador@example.com";
@@ -241,6 +254,7 @@ class UserResourceIntegrationTest {
                 .andExpect(status().isForbidden());
     }
 
+    // Cria um morador de teste e devolve seu token.
     private String registerResident(String email) throws Exception {
         mockMvc.perform(post("/api/users").contentType(MediaType.APPLICATION_JSON).content(validUser(email)))
                 .andExpect(status().isCreated());

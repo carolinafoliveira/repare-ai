@@ -1,3 +1,4 @@
+<!-- Apresenta os filtros, os resultados e as fotos carregadas sob demanda. -->
 <div class="repare-page-surface requests-page">
   <div class="requests-content">
     <header class="requests-header">
@@ -8,6 +9,7 @@
         </div>
         <p>Acompanhe, filtre e consulte suas solicitações de conserto.</p>
       </div>
+      <!-- O atalho para criar pedido aparece apenas para contas com permissão de cadastro. -->
       @if (auth.hasPermission(registerPermission)) {
         <a routerLink="/repair-requests/new" class="btn requests-button requests-new">
           <i class="bi bi-plus-lg" aria-hidden="true"></i> Nova solicitação
@@ -15,9 +17,11 @@
       }
     </header>
 
+    <!-- O envio do filtro chama search. Durante a consulta, o fieldset bloqueia novas alterações. -->
     <form (ngSubmit)="search()" class="requests-card filters" aria-label="Filtrar solicitações">
       <fieldset [disabled]="loading">
         <div class="filter-fields">
+          <!-- Uma categoria vazia significa Todas. As outras opções enviam o código reconhecido pela API. -->
           <div>
             <label for="category" class="form-label"><i class="bi bi-tag" aria-hidden="true"></i> Categoria</label>
             <select id="category" name="category" class="form-select" [(ngModel)]="filter.category">
@@ -27,6 +31,7 @@
               }
             </select>
           </div>
+          <!-- Os campos de data atualizam os limites do filtro. O componente detecta se o período está invertido. -->
           <div>
             <label for="initialDate" class="form-label">
               <i class="bi bi-calendar3" aria-hidden="true"></i> Data inicial
@@ -41,6 +46,7 @@
               [attr.aria-invalid]="invalidPeriod" [attr.aria-describedby]="invalidPeriod ? 'period-error' : null">
           </div>
         </div>
+        <!-- Um intervalo inválido exibe a explicação e desabilita o botão de filtrar. Limpar remove os filtros e refaz a consulta. -->
         @if (invalidPeriod) {
           <p id="period-error" class="text-danger mt-2 mb-0">A data final deve ser igual ou posterior à inicial.</p>
         }
@@ -55,6 +61,7 @@
       </fieldset>
     </form>
 
+    <!-- A região de resultados anuncia se a consulta está em andamento. -->
     <section class="requests-card requests-results" aria-label="Resultados da consulta" [attr.aria-busy]="loading">
       @if (loading) {
         <div class="results-message" role="status">
@@ -62,6 +69,7 @@
           <p>Carregando solicitações…</p>
         </div>
       } @else if (requests) {
+        <!-- Quando existem pedidos, a tabela permite rolagem horizontal e pode receber foco pelo teclado. -->
         @if (requests.length) {
           <div class="table-responsive" role="region" tabindex="0" aria-label="Tabela de solicitações">
             <table class="table requests-table align-middle">
@@ -75,12 +83,14 @@
                 </tr>
               </thead>
               <tbody>
+                <!-- Cada linha é identificada pelo ID do pedido. A interface converte o código da categoria em um rótulo legível. -->
                 @for (request of requests; track request.id) {
                   <tr>
                     <th scope="row">{{ request.itemName }}</th>
                     <td>{{ categoryLabel(request.category) }}</td>
                     <td>{{ request.description }}</td>
                     <td class="text-nowrap">{{ request.createdDate }}</td>
+                    <!-- O botão solicita as fotos sob demanda e indica se a área de fotos está expandida. -->
                     <td>
                       <!-- Abre as fotos persistidas no backend para esta solicitação. -->
                       <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap"
@@ -90,6 +100,7 @@
                       </button>
                     </td>
                   </tr>
+                  <!-- A linha extra pertence apenas ao pedido aberto. Seu conteúdo depende de as fotos estarem carregando, disponíveis ou ausentes. -->
                   @if (openRequest === request) {
                     <tr>
                       <td colspan="5">
@@ -97,6 +108,7 @@
                           <span role="status">Carregando fotos…</span>
                         } @else if (photos.length) {
                           <div class="d-flex flex-wrap gap-2">
+                            <!-- Usa cada URL de dados como origem da imagem. O texto alternativo indica o número da foto e o item. -->
                             @for (photo of photos; track $index) {
                               <img [src]="photo" [alt]="'Foto ' + ($index + 1) + ' de ' + request.itemName"
                                 class="img-thumbnail object-fit-contain" width="160" height="120">
@@ -113,6 +125,7 @@
             </table>
           </div>
         } @else {
+          <!-- O estado vazio muda de texto conforme a presença de filtros. Uma falha de consulta tem sua própria mensagem. -->
           <div class="results-message empty-results" role="status">
             <span class="empty-illustration" aria-hidden="true">
               <i class="bi bi-clipboard" aria-hidden="true"></i>

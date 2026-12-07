@@ -1,3 +1,4 @@
+// Verifica a inicialização do componente raiz e a renderização da estrutura da aplicação.
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideRouter, Router } from '@angular/router';
@@ -9,6 +10,7 @@ import { REGISTER_REPAIR_REQUEST, SEARCH_REPAIR_REQUEST } from './repair-request
 import { AuthService } from './security/auth.service';
 import { UserService } from './users/user.service';
 
+// O bloco agrupa as verificações da estrutura raiz.
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -20,18 +22,21 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
+  // Confirma que o Angular instancia o componente com as dependências de teste.
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app).toBeTruthy();
   });
 
+  // Confere o título definido no componente.
   it(`should have the 'Repare Aí' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
     expect(app.title).toEqual('Repare Aí');
   });
 
+  // Navega à rota de login e verifica se a estrutura compartilhada aparece na tela.
   it('should render the login route and footer', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
@@ -45,6 +50,7 @@ describe('AppComponent', () => {
   });
 
   for (const profile of ['MORADOR', 'PRESTADOR'] as const) {
+    // O cenário compara os atalhos visíveis para contas com permissões diferentes.
     it(`should show the home links allowed for ${profile}`, async () => {
       const auth = TestBed.inject(AuthService);
       const permissions = profile === 'MORADOR' ? [REGISTER_REPAIR_REQUEST, SEARCH_REPAIR_REQUEST] : [];

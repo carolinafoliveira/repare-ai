@@ -1,5 +1,8 @@
+/* Define a identidade visual compartilhada e os ajustes globais dos componentes. */
+/* Importa famílias de fonte compartilhadas pelas telas. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@700&display=swap');
 
+/* Centraliza cores, fontes e medidas para manter a mesma identidade nas telas. */
 :root {
   --repare-dark-green: #192B25;
   --repare-lime: #BEF264;
@@ -60,6 +63,7 @@ main:has(> app-login-form) + app-footer footer {
   font-size: 0.8125rem;
 }
 
+/* A página é a referência das formas absolutas. O isolamento mantém as formas atrás do conteúdo e o overflow recorta o que ultrapassa as bordas. */
 .repare-page-surface {
   position: relative;
   isolation: isolate;
@@ -68,6 +72,8 @@ main:has(> app-login-form) + app-footer footer {
 }
 
 .repare-page-surface::before,
+/* Dois gradientes elípticos desenham os cantos inferiores. Os centros ficam abaixo da área visível e clamp limita o tamanho em telas menores e maiores. */
+/* Posiciona os pseudo-elementos atrás do conteúdo e impede que capturem cliques. */
 .repare-page-surface::after {
   position: absolute;
   z-index: -1;
@@ -75,6 +81,7 @@ main:has(> app-login-form) + app-footer footer {
   content: '';
 }
 
+/* Os raios assimétricos arredondam o contorno irregular. A translação deixa parte da forma fora da página e a rotação inclina o desenho. */
 .repare-page-surface::before {
   top: 0;
   left: 0;
@@ -96,12 +103,14 @@ main:has(> app-login-form) + app-footer footer {
       clamp(7rem, 25vw, 22rem) 100% no-repeat;
 }
 
+/* Destaca o campo ativo com a cor de foco compartilhada. */
 .form-control:focus,
 .form-select:focus {
   border-color: var(--repare-purple);
   box-shadow: 0 0 0 0.25rem rgba(var(--repare-purple-rgb), 0.2);
 }
 
+/* Ajusta as variáveis do Bootstrap usadas nos botões principais. */
 .btn-primary {
   --bs-btn-color: var(--repare-dark-green);
   --bs-btn-bg: var(--repare-lime);
@@ -118,6 +127,7 @@ main:has(> app-login-form) + app-footer footer {
   --bs-btn-focus-shadow-rgb: var(--repare-lime-rgb);
 }
 
+/* Personaliza a variante secundária do Bootstrap com a paleta roxa. */
 .btn-secondary {
   --bs-btn-color: var(--repare-white);
   --bs-btn-bg: var(--repare-purple);

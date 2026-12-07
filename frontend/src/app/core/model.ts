@@ -1,4 +1,6 @@
+// Representa os dados de uma conta e prepara o formato usado pela API.
 export class User {
+  // Os campos começam vazios para abastecer o formulário de cadastro antes da digitação.
   id?: number;
   name = '';
   email = '';
@@ -10,6 +12,7 @@ export class User {
   displayName = '';
   active = true;
 
+  // Monta os campos que o endpoint espera e converte a data de nascimento.
   static toJson(user: User): {
     name: string;
     email: string;
@@ -32,6 +35,7 @@ export class User {
     };
   }
 
+  // Converte a data do campo HTML de ano-mês-dia para dia/mês/ano.
   private static formatDate(date: string): string | null {
     if (!date) {
       return null;

@@ -1,3 +1,4 @@
+// Verifica o comportamento do formulário com as dependências simuladas.
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -9,6 +10,7 @@ import { AuthService } from '../security/auth.service';
 import { SEARCH_REPAIR_REQUEST } from './repair-request.model';
 import { RepairRequestRegisterComponent } from './repair-request-register.component';
 
+// O ambiente de teste usa dublês para o serviço HTTP, a autenticação e a navegação.
 describe('RepairRequestRegisterComponent', () => {
   const url = `${API_BASE_URL}/repair-requests`;
 
@@ -21,6 +23,7 @@ describe('RepairRequestRegisterComponent', () => {
 
   afterEach(() => TestBed.inject(HttpTestingController).verify());
 
+  // A primeira parte do cenário exercita a validação dos controles antes do envio.
   it('validates the fields and returns to the list after saving', async () => {
     const fixture = TestBed.createComponent(RepairRequestRegisterComponent);
     spyOn(TestBed.inject(AuthService), 'hasPermission').withArgs(SEARCH_REPAIR_REQUEST).and.returnValue(true);
@@ -37,6 +40,7 @@ describe('RepairRequestRegisterComponent', () => {
     const category = page.querySelector<HTMLSelectElement>('#category')!;
     const description = page.querySelector<HTMLTextAreaElement>('#description')!;
 
+    // Uma sequência somente de espaços precisa manter o campo inválido.
     item.value = '   ';
     item.dispatchEvent(new Event('input'));
     item.dispatchEvent(new Event('blur'));
@@ -45,6 +49,7 @@ describe('RepairRequestRegisterComponent', () => {
     expect(item.getAttribute('aria-invalid')).toBe('true');
     http.expectNone(url);
 
+    // Preenche os campos com valores válidos e espaços extras para verificar o conteúdo enviado.
     item.value = '  Cadeira  ';
     item.dispatchEvent(new Event('input'));
     category.value = 'MOVEIS';
@@ -67,6 +72,7 @@ describe('RepairRequestRegisterComponent', () => {
     expect(TestBed.inject(MessageService).messages).toContain('Solicitação de conserto cadastrada com sucesso!');
   });
 
+  // Confere o destino de retorno quando a conta não tem permissão para ver a lista.
   it('links back to the home page when the user lacks list permission', () => {
     const fixture = TestBed.createComponent(RepairRequestRegisterComponent);
     spyOn(TestBed.inject(AuthService), 'hasPermission').and.returnValue(false);

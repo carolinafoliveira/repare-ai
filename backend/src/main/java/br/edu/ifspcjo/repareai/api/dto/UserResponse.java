@@ -1,3 +1,4 @@
+// Define os dados de conta enviados ao navegador e mantém o hash da senha fora da resposta.
 package br.edu.ifspcjo.repareai.api.dto;
 
 import java.time.LocalDate;
@@ -9,6 +10,7 @@ import br.edu.ifspcjo.repareai.domain.model.User;
 import br.edu.ifspcjo.repareai.domain.model.UserProfile;
 
 public record UserResponse(
+        // A resposta contém dados de perfil, incluindo a data de nascimento no formato esperado pela interface.
         Long id,
         String name,
         String email,
@@ -19,6 +21,7 @@ public record UserResponse(
         UserProfile profile,
         String displayName) {
 
+    // Seleciona explicitamente os campos copiados da entidade para a resposta pública.
     public static UserResponse from(User user) {
         return new UserResponse(
                 user.getId(),

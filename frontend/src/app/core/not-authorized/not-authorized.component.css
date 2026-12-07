@@ -1,3 +1,5 @@
+/* Organiza a apresentação da mensagem de acesso negado. */
+/* A regra :host estiliza o próprio elemento Angular da tela de acesso negado. */
 :host {
   display: block;
 }

@@ -1,5 +1,7 @@
+<!-- Mostra os dados da conta e oferece atalhos conforme as permissões da sessão. -->
 <div class="repare-page-surface home-page">
   <div class="home-content">
+    <!-- O nome do token permite exibir a saudação enquanto os dados do perfil são consultados. -->
     <header class="welcome">
       <h1>Olá, {{ auth.jwtPayload?.name || user?.name || 'bem-vindo(a)' }}!</h1>
       @if (user?.profile === 'MORADOR' || auth.hasPermission(searchPermission) || auth.hasPermission(registerPermission)) {
@@ -10,12 +12,14 @@
     </header>
 
     <div class="home-grid">
+      <!-- O título identifica a região do cartão e a lista usa pares de rótulo e valor para os dados da conta. -->
       <section class="user-card" aria-labelledby="user-data-title">
         <header class="user-card-header">
           <span class="user-card-icon"><i class="bi bi-person" aria-hidden="true"></i></span>
           <h2 id="user-data-title">Seus dados</h2>
         </header>
 
+        <!-- O bloco de dados aparece após a consulta. Os ramos seguintes mostram carregamento ou indisponibilidade. -->
         @if (user; as profile) {
           <dl class="user-data">
             <div>
@@ -47,6 +51,7 @@
         }
       </section>
 
+      <!-- Cada atalho depende de sua própria permissão. Sem permissão de cadastro ou consulta, a navegação de atalhos fica oculta. -->
       @if (auth.hasPermission(registerPermission) || auth.hasPermission(searchPermission)) {
         <nav class="quick-actions" aria-label="Atalhos do painel">
           @if (auth.hasPermission(registerPermission)) {
