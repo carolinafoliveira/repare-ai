@@ -22,6 +22,15 @@ export class RepairRequestRegisterComponent {
   readonly request: RepairRequestInput = { itemName: '', category: '', description: '' };
   saving = false;
 
+  selectedFiles: File[] = [];
+  fileNames = '';
+
+  onFilesSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.selectedFiles = input.files ? Array.from(input.files) : [];
+    this.fileNames = this.selectedFiles.map(file => file.name).join(', ');
+  }
+
   private readonly destroyRef = inject(DestroyRef);
 
   constructor(
@@ -30,7 +39,7 @@ export class RepairRequestRegisterComponent {
     private readonly messageService: MessageService,
     private readonly auth: AuthService,
     private readonly router: Router
-  ) {}
+  ) { }
 
   get returnTo(): string {
     return this.auth.hasPermission(SEARCH_REPAIR_REQUEST) ? '/repair-requests' : '/home';

@@ -12,9 +12,8 @@
       <fieldset [disabled]="saving" class="register-fields">
         <div>
           <label for="itemName" class="form-label"><i class="bi bi-tag" aria-hidden="true"></i> Nome do item</label>
-          <input id="itemName" name="itemName" class="form-control" [(ngModel)]="request.itemName"
-            #itemName="ngModel" placeholder="Ex.: Bicicleta, liquidificador, cadeira..."
-            required maxlength="120" pattern="(.|\s)*\S(.|\s)*"
+          <input id="itemName" name="itemName" class="form-control" [(ngModel)]="request.itemName" #itemName="ngModel"
+            placeholder="Ex.: Bicicleta, liquidificador, cadeira..." required maxlength="120" pattern="(.|\s)*\S(.|\s)*"
             [attr.aria-invalid]="itemName.touched && itemName.invalid"
             [attr.aria-describedby]="itemName.touched && itemName.invalid ? 'item-name-error' : null">
           <div id="item-name-error" aria-live="polite">
@@ -25,13 +24,12 @@
 
         <div>
           <label for="category" class="form-label"><i class="bi bi-list-ul" aria-hidden="true"></i> Categoria</label>
-          <select id="category" name="category" class="form-select" [(ngModel)]="request.category"
-            #category="ngModel" required
-            [attr.aria-invalid]="category.touched && category.invalid"
+          <select id="category" name="category" class="form-select" [(ngModel)]="request.category" #category="ngModel"
+            required [attr.aria-invalid]="category.touched && category.invalid"
             [attr.aria-describedby]="category.touched && category.invalid ? 'category-error' : null">
             <option value="">Selecione uma categoria</option>
             @for (option of categories; track option.value) {
-              <option [value]="option.value">{{ option.label }}</option>
+            <option [value]="option.value">{{ option.label }}</option>
             }
           </select>
           <div id="category-error" aria-live="polite">
@@ -43,9 +41,8 @@
           <label for="description" class="form-label">
             <i class="bi bi-file-text" aria-hidden="true"></i> Descrição do problema
           </label>
-          <textarea id="description" name="description" class="form-control" rows="5"
-            [(ngModel)]="request.description" #description="ngModel"
-            placeholder="Descreva o problema do item, informando os detalhes necessários..."
+          <textarea id="description" name="description" class="form-control" rows="5" [(ngModel)]="request.description"
+            #description="ngModel" placeholder="Descreva o problema do item, informando os detalhes necessários..."
             required maxlength="1000" pattern="(.|\s)*\S(.|\s)*"
             [attr.aria-invalid]="description.touched && description.invalid"
             [attr.aria-describedby]="description.touched && description.invalid ? 'description-error' : null"></textarea>
@@ -54,7 +51,20 @@
             <app-message [control]="description" error="pattern" text="Descreva o problema"></app-message>
           </div>
         </div>
+        <input type="file" class="d-none" accept="image/jpeg,image/png,image/webp" multiple
+          (change)="onFilesSelected($event)" #fileUpload>
 
+        <div class="file-upload">
+          <span>
+            {{ fileNames || 'Nenhuma foto selecionada.' }}
+          </span>
+
+          <button type="button" class="btn btn-primary" (click)="fileUpload.click()">
+            <i class="bi bi-paperclip" aria-hidden="true"></i>
+            Selecionar fotos
+          </button>
+        </div>
+        
         <div class="register-actions">
           <button type="submit" class="btn btn-primary register-button" [disabled]="form.invalid || saving">
             <i class="bi bi-floppy" aria-hidden="true"></i> {{ saving ? 'Salvando…' : 'Salvar' }}
