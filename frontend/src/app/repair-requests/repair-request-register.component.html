@@ -51,22 +51,24 @@
             <app-message [control]="description" error="pattern" text="Descreva o problema"></app-message>
           </div>
         </div>
-        <input type="file" class="d-none" accept="image/jpeg,image/png,image/webp" multiple
-          (change)="onFilesSelected($event)" #fileUpload>
-
-        <div class="file-upload">
-          <span>
-            {{ fileNames || 'Nenhuma foto selecionada.' }}
-          </span>
-
-          <button type="button" class="btn btn-primary" (click)="fileUpload.click()">
-            <i class="bi bi-paperclip" aria-hidden="true"></i>
-            Selecionar fotos
-          </button>
+        <!-- Campo opcional para selecionar as fotos da solicitação. -->
+        <div>
+          <label for="repairImages" class="form-label">
+            <i class="bi bi-paperclip" aria-hidden="true"></i> Fotos do item
+          </label>
+          <input id="repairImages" type="file" class="form-control" accept="image/jpeg,image/png,image/webp" multiple
+            (change)="onFilesSelected($event)" aria-describedby="repairImagesHelp">
+          <div id="repairImagesHelp" class="form-text">Opcional. Até 5 fotos JPEG, PNG ou WebP, com até 2 MB cada.</div>
+          @if (photoError) {
+            <div class="text-danger" role="alert">{{ photoError }}</div>
+          }
+          @if (fileNames) {
+            <div class="form-text text-break">{{ fileNames }}</div>
+          }
         </div>
         
         <div class="register-actions">
-          <button type="submit" class="btn btn-primary register-button" [disabled]="form.invalid || saving">
+          <button type="submit" class="btn btn-primary register-button" [disabled]="form.invalid || saving || !!photoError">
             <i class="bi bi-floppy" aria-hidden="true"></i> {{ saving ? 'Salvando…' : 'Salvar' }}
           </button>
           <a [routerLink]="returnTo" class="btn register-button register-back">

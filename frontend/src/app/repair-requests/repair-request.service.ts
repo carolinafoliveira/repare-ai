@@ -16,7 +16,22 @@ export class RepairRequestService {
     return this.http.get<RepairRequest[]>(this.url, { params });
   }
 
-  add(input: RepairRequestInput): Observable<RepairRequest> {
-    return this.http.post<RepairRequest>(this.url, input);
+  add(input: RepairRequestInput, photos: readonly File[] = []): Observable<RepairRequest> {
+    if (!photos.length) {
+      return this.http.post<RepairRequest>(this.url, input);
+    }
+
+    // Envia os dados em JSON e cada foto como parte do mesmo formulário.
+    const form = new FormData();
+    form.append('request', new Blob([JSON.stringify(input)], { type: 'application/json' }));
+    for (const photo of photos) {
+      form.append('photos', photo);
+    }
+    return this.http.post<RepairRequest>(this.url, form);
+  }
+
+  // Usa o HttpClient para enviar o token de acesso também na consulta das fotos.
+  photos(requestId: number): Observable<string[]> {
+    return this.http.get<string[]>(`${this.url}/${requestId}/photos`);
   }
 }

@@ -22,12 +22,21 @@ export class RepairRequestRegisterComponent {
   readonly request: RepairRequestInput = { itemName: '', category: '', description: '' };
   saving = false;
 
+  // Arquivos selecionados na página e nomes exibidos no formulário.
   selectedFiles: File[] = [];
   fileNames = '';
+  photoError = '';
 
+  // Confere os limites antes de enviar a seleção para a API.
   onFilesSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     this.selectedFiles = input.files ? Array.from(input.files) : [];
+    this.photoError = '';
+    if (this.selectedFiles.length > 5) {
+      this.photoError = 'Selecione até 5 fotos.';
+    } else if (this.selectedFiles.some(file => file.size === 0 || file.size > 2 * 1024 * 1024)) {
+      this.photoError = 'Cada foto precisa conter uma imagem e ter até 2 MB.';
+    }
     this.fileNames = this.selectedFiles.map(file => file.name).join(', ');
   }
 
@@ -46,7 +55,7 @@ export class RepairRequestRegisterComponent {
   }
 
   save(form: NgForm): void {
-    if (this.saving || form.invalid) {
+    if (this.saving || form.invalid || this.photoError) {
       return;
     }
 
@@ -55,7 +64,12 @@ export class RepairRequestRegisterComponent {
 
     this.saving = true;
     this.messageService.clear();
-    this.repairRequests.add({ itemName, category: this.request.category, description }).pipe(
+    const input = { itemName, category: this.request.category, description };
+    // Envia as fotos no mesmo cadastro para que fiquem vinculadas à solicitação.
+    const submission = this.selectedFiles.length
+      ? this.repairRequests.add(input, this.selectedFiles)
+      : this.repairRequests.add(input);
+    submission.pipe(
       takeUntilDestroyed(this.destroyRef),
       finalize(() => this.saving = false)
     ).subscribe({

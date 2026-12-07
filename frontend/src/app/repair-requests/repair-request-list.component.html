@@ -71,6 +71,7 @@
                   <th scope="col"><i class="bi bi-tag" aria-hidden="true"></i> Categoria</th>
                   <th scope="col"><i class="bi bi-card-text" aria-hidden="true"></i> Descrição do problema</th>
                   <th scope="col"><i class="bi bi-calendar3" aria-hidden="true"></i> Data do pedido</th>
+                  <th scope="col">Fotos</th>
                 </tr>
               </thead>
               <tbody>
@@ -80,7 +81,33 @@
                     <td>{{ categoryLabel(request.category) }}</td>
                     <td>{{ request.description }}</td>
                     <td class="text-nowrap">{{ request.createdDate }}</td>
+                    <td>
+                      <!-- Abre as fotos persistidas no backend para esta solicitação. -->
+                      <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap"
+                        [disabled]="loadingPhotos" [attr.aria-expanded]="openRequest === request"
+                        (click)="togglePhotos(request)">
+                        {{ openRequest === request ? 'Fechar fotos' : 'Ver fotos' }}
+                      </button>
+                    </td>
                   </tr>
+                  @if (openRequest === request) {
+                    <tr>
+                      <td colspan="5">
+                        @if (photos === null) {
+                          <span role="status">Carregando fotos…</span>
+                        } @else if (photos.length) {
+                          <div class="d-flex flex-wrap gap-2">
+                            @for (photo of photos; track $index) {
+                              <img [src]="photo" [alt]="'Foto ' + ($index + 1) + ' de ' + request.itemName"
+                                class="img-thumbnail object-fit-contain" width="160" height="120">
+                            }
+                          </div>
+                        } @else {
+                          Nenhuma foto anexada.
+                        }
+                      </td>
+                    </tr>
+                  }
                 }
               </tbody>
             </table>

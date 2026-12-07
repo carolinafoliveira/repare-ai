@@ -25,6 +25,9 @@ export class RepairRequestListComponent implements OnInit {
   requests: RepairRequest[] | null = null;
   loading = false;
   filtersApplied = false;
+  openRequest: RepairRequest | null = null;
+  photos: string[] | null = null;
+  loadingPhotos = false;
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -49,6 +52,8 @@ export class RepairRequestListComponent implements OnInit {
     }
 
     this.loading = true;
+    this.openRequest = null;
+    this.photos = null;
     this.requests = null;
     this.filtersApplied = Boolean(this.filter.category || this.filter.initialDate || this.filter.finalDate);
     this.repairRequests.filter(this.filter).pipe(
@@ -67,5 +72,36 @@ export class RepairRequestListComponent implements OnInit {
 
   categoryLabel(value: RepairCategory): string {
     return this.categories.find(category => category.value === value)?.label ?? value;
+  }
+
+  // Carrega as fotos sob demanda para manter leve a consulta inicial.
+  togglePhotos(request: RepairRequest): void {
+    if (this.loadingPhotos) {
+      return;
+    }
+    this.photos = null;
+    if (this.openRequest === request) {
+      this.openRequest = null;
+      return;
+    }
+
+    this.openRequest = request;
+    this.loadingPhotos = true;
+    this.repairRequests.photos(request.id).pipe(
+      takeUntilDestroyed(this.destroyRef),
+      finalize(() => this.loadingPhotos = false)
+    ).subscribe({
+      next: photos => {
+        if (this.openRequest === request) {
+          this.photos = photos;
+        }
+      },
+      error: (error: unknown) => {
+        if (this.openRequest === request) {
+          this.openRequest = null;
+          this.errorHandler.handle(error);
+        }
+      }
+    });
   }
 }
