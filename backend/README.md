@@ -80,6 +80,14 @@ Categorias aceitas: `ROUPAS`, `CALCADOS`, `MOVEIS`, `ELETRODOMESTICOS`, `ELETRON
 
 ## Migrações e testes
 
+As migrações numeradas registram a evolução do banco. O Flyway confere o checksum dos scripts já aplicados, por isso a explicação dos blocos fica aqui, ao lado do histórico.
+
+- **V1 — Usuários.** O MySQL gera o ID e a restrição de unicidade impede dois registros com o mesmo e-mail. A senha fica na coluna `password_hash`, e `active` começa como verdadeiro. O nome de divulgação é opcional.
+- **V2 — Permissões.** A tabela `permissions` guarda os códigos de autorização. As chaves estrangeiras em `user_permissions` relacionam contas e permissões, e a chave composta impede repetir o mesmo par. Os comandos de inserção criam as permissões básicas e concedem `ROLE_USER` às contas existentes.
+- **V3 — Ofertas.** A tabela histórica `repair_services` vincula cada oferta a um prestador. A restrição de unicidade impede o mesmo título na mesma categoria para esse prestador, e o índice ajuda nas consultas por prestador e data. As permissões de oferta são associadas aos prestadores existentes na época da migração.
+- **V4 — Solicitações.** Cada pedido tem nome, categoria, descrição, data e uma chave estrangeira para o morador. O índice combina morador e data para apoiar a consulta dos próprios pedidos. As três permissões de solicitação são registradas e atribuídas aos moradores existentes.
+- **V5 — Fotos.** A tabela guarda o tipo de mídia e os bytes de cada imagem. A chave composta combina a solicitação e a posição da foto para identificar cada anexo. A chave estrangeira com `ON DELETE CASCADE` remove os anexos quando a solicitação é excluída.
+
 O Flyway cria as tabelas `users`, `permissions`, `user_permissions`, `repair_services` (histórico da V3) e `repair_requests` ao iniciar a aplicação. Os testes de integração usam MySQL 8 no banco dedicado `repareai_test` e executam as mesmas migrações Flyway da aplicação. Os dados inseridos por cada teste são revertidos ao final da transação. Reserve esse banco para a suíte.
 
 Na pasta `backend`, configure as credenciais do MySQL de teste e execute:
