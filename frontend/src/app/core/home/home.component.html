@@ -51,7 +51,8 @@
         }
       </section>
 
-      <!-- Cada atalho depende de sua própria permissão. Sem permissão de cadastro ou consulta, a navegação de atalhos fica oculta. -->
+      <!-- Cada atalho depende de sua própria permissão. Sem permissão de cadastro ou consulta, 
+       a navegação de atalhos fica oculta. -->
       @if (auth.hasPermission(registerPermission) || auth.hasPermission(searchPermission)) {
         <nav class="quick-actions" aria-label="Atalhos do painel">
           @if (auth.hasPermission(registerPermission)) {
