@@ -45,6 +45,10 @@ main {
   flex: 1;
 }
 
+app-root:has(main > app-user-register) > app-navbar {
+  display: none;
+}
+
 main:has(> app-login-form, > * > .repare-page-surface) {
   display: flex;
   flex-direction: column;

@@ -1,15 +1,25 @@
 <!-- Organiza os campos de cadastro e apresenta as mensagens de validação. -->
-<div class="container">
-  <div class="col-lg-6 offset-lg-3 col-sm-12">
+<header class="register-brand">
+  <img src="imagens/logo.v2.png" alt="" width="56" height="56">
+  <span>Repare <span class="brand-accent">Aí</span></span>
+</header>
 
+<div class="repare-page-surface register-page">
+  <div class="register-content">
+    <header class="register-intro">
+      <div class="register-title">
+        <span class="register-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></span>
+        <h1>Cadastre-se</h1>
+      </div>
+      <p>Preencha os dados abaixo para criar sua conta no Repare Aí.</p>
+    </header>
     <!-- O ngForm acompanha a validade dos controles e chama save quando a pessoa envia o cadastro. -->
-    <form #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
-      <h1 class="text-center">Cadastre-se</h1>
-
+    <form class="register-card" #f="ngForm" autocomplete="off" (ngSubmit)="save(f)">
       <!-- O nome atualiza o objeto user. As mensagens mostram ausência de valor ou quantidade insuficiente de caracteres. -->
       <div class="mb-2">
-        <label for="name">Nome completo*</label>
+        <label for="name"><i class="bi bi-person" aria-hidden="true"></i> Nome completo*</label>
         <input type="text" name="name" id="name" class="form-control"
+          placeholder="Digite seu nome completo..."
           [(ngModel)]="user.name" #name="ngModel"
           required minlength="3" maxlength="100">
         <app-message [control]="name" error="required" text="Informe o nome"></app-message>
@@ -19,8 +29,9 @@
 
       <!-- O campo de e-mail usa a validação do Angular e exibe a mensagem associada ao erro. -->
       <div class="mb-2">
-        <label for="email">E-mail*</label>
+        <label for="email"><i class="bi bi-envelope" aria-hidden="true"></i> E-mail*</label>
         <input type="email" name="email" id="email" class="form-control"
+          placeholder="Digite seu e-mail..."
           [(ngModel)]="user.email" #email="ngModel" required email maxlength="254">
         <app-message [control]="email" error="required" text="Informe o e-mail"></app-message>
         <app-message [control]="email" error="email" text="Informe um e-mail válido"></app-message>
@@ -28,9 +39,19 @@
 
       <!-- A senha fica mascarada e deve ter pelo menos oito caracteres. -->
       <div class="mb-2">
-        <label for="password">Senha* (mínimo de 8 caracteres)</label>
-        <input type="password" name="password" id="password" class="form-control"
-          [(ngModel)]="user.password" #password="ngModel" required minlength="8" maxlength="72">
+        <label for="password"><i class="bi bi-lock" aria-hidden="true"></i> Senha*
+          <span class="field-hint">(mínimo de 8 caracteres)</span>
+        </label>
+        <div class="password-field">
+          <input [type]="passwordVisible ? 'text' : 'password'" name="password" id="password" class="form-control"
+            placeholder="Digite sua senha..." autocomplete="new-password"
+            [(ngModel)]="user.password" #password="ngModel" required minlength="8" maxlength="72">
+          <button type="button" class="password-toggle" aria-controls="password"
+            [attr.aria-label]="passwordVisible ? 'Ocultar senha' : 'Mostrar senha'"
+            (click)="passwordVisible = !passwordVisible">
+            <i class="bi" [class.bi-eye]="!passwordVisible" [class.bi-eye-slash]="passwordVisible" aria-hidden="true"></i>
+          </button>
+        </div>
         <app-message [control]="password" error="required" text="Informe a senha"></app-message>
         <app-message [control]="password" error="minlength"
           text="Mínimo de {{ password.errors?.['minlength']?.requiredLength }} caracteres. Você digitou apenas {{ password.errors?.['minlength']?.actualLength }}"></app-message>
@@ -38,28 +59,40 @@
 
       <!-- A confirmação é um campo separado. O componente compara os dois valores antes de enviar. -->
       <div class="mb-2">
-        <label for="passwordConfirmation">Confirme a senha*</label>
-        <input type="password" name="passwordConfirmation" id="passwordConfirmation" class="form-control"
-          [(ngModel)]="passwordConfirmation" #confirmation="ngModel"
-          required>
+        <label for="passwordConfirmation"><i class="bi bi-lock" aria-hidden="true"></i> Confirme a senha*</label>
+        <div class="password-field">
+          <input [type]="confirmationVisible ? 'text' : 'password'" name="passwordConfirmation"
+            id="passwordConfirmation" class="form-control" placeholder="Confirme sua senha..."
+            autocomplete="new-password" [(ngModel)]="passwordConfirmation" #confirmation="ngModel" required
+            [class.is-invalid]="confirmation.touched && confirmation.value && !passwordsMatch()"
+            [attr.aria-invalid]="confirmation.touched && (confirmation.invalid || !passwordsMatch())"
+            [attr.aria-describedby]="confirmation.touched && confirmation.value && !passwordsMatch() ? 'confirmation-mismatch' : null">
+          <button type="button" class="password-toggle" aria-controls="passwordConfirmation"
+            [attr.aria-label]="confirmationVisible ? 'Ocultar confirmação de senha' : 'Mostrar confirmação de senha'"
+            (click)="confirmationVisible = !confirmationVisible">
+            <i class="bi" [class.bi-eye]="!confirmationVisible" [class.bi-eye-slash]="confirmationVisible" aria-hidden="true"></i>
+          </button>
+        </div>
         <app-message [control]="confirmation" error="required" text="Confirme a senha"></app-message>
         @if (confirmation.touched && confirmation.value && !passwordsMatch()) {
-          <div class="invalid-feedback d-block">As senhas não conferem</div>
+          <div id="confirmation-mismatch" class="invalid-feedback d-block">As senhas não conferem</div>
         }
       </div>
 
       <!-- O seletor nativo retorna uma data que o modelo converte para o formato da API. -->
       <div class="mb-2">
-        <label for="birthDate">Data de Nascimento*</label>
+        <label for="birthDate"><i class="bi bi-calendar3" aria-hidden="true"></i> Data de nascimento*</label>
         <input type="date" name="birthDate" id="birthDate" class="form-control"
+          lang="pt-BR" aria-describedby="birth-date-format"
           [(ngModel)]="user.birthDate" #birthDate="ngModel" required>
+        <small id="birth-date-format" class="field-hint">dd/mm/aaaa</small>
         <app-message [control]="birthDate" error="required"
           text="Informe a data de nascimento"></app-message>
       </div>
 
       <!-- Cada opção de gênero mostra um rótulo e grava o código correspondente. -->
       <div class="mb-2">
-        <label for="gender">Gênero*</label>
+        <label for="gender"><i class="bi bi-gender-ambiguous" aria-hidden="true"></i> Gênero*</label>
         <select name="gender" id="gender" class="form-select"
           [(ngModel)]="user.gender" #genderField="ngModel" required>
           <option value="">Selecione</option>
@@ -73,15 +106,16 @@
 
       <!-- O bairro é obrigatório e fica no mesmo modelo enviado ao backend. -->
       <div class="mb-2">
-        <label for="neighborhood">Bairro*</label>
+        <label for="neighborhood"><i class="bi bi-geo-alt" aria-hidden="true"></i> Bairro*</label>
         <input type="text" name="neighborhood" id="neighborhood" class="form-control"
+          placeholder="Digite o nome do bairro..."
           [(ngModel)]="user.neighborhood" #neighborhood="ngModel" required maxlength="100">
         <app-message [control]="neighborhood" error="required" text="Informe seu bairro"></app-message>
       </div>
 
       <!-- O perfil informa se a conta é de morador ou de prestador. -->
       <div class="mb-2">
-        <label for="profile">Perfil*</label>
+        <label for="profile"><i class="bi bi-people" aria-hidden="true"></i> Perfil*</label>
         <select name="profile" id="profile" class="form-select"
           [(ngModel)]="user.profile" #profile="ngModel" required>
           <option value="">Selecione</option>
@@ -96,20 +130,20 @@
       <!-- O campo de nome de divulgação só aparece quando o perfil é Prestador. -->
       @if (user.profile === 'PRESTADOR') {
         <div class="mb-2">
-          <label for="displayName">Nome de divulgação</label>
+          <label for="displayName"><i class="bi bi-person-badge" aria-hidden="true"></i> Nome de divulgação</label>
           <input type="text" name="displayName" id="displayName" class="form-control"
+            placeholder="Digite seu nome de divulgação..."
             [(ngModel)]="user.displayName" maxlength="100">
         </div>
       }
 
       <!-- O botão é desabilitado durante o envio. Cancelar volta à página de login. -->
-      <div class="mb-2">
+      <div class="register-actions">
         <button type="submit" class="btn btn-primary" [disabled]="saving">
+          <i class="bi bi-floppy" aria-hidden="true"></i>
           {{ saving ? 'Salvando…' : 'Salvar' }}
         </button>
-      </div>
-      <div class="mb-2">
-        <a routerLink="/login" class="btn btn-secondary link">Cancelar</a>
+        <a routerLink="/login" class="btn register-cancel"><i class="bi bi-x-lg" aria-hidden="true"></i> Cancelar</a>
       </div>
     </form>
 

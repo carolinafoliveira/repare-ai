@@ -39,6 +39,8 @@ export class UserRegisterComponent {
 
   // A confirmação serve à comparação local. O estado saving indica que existe um envio em andamento.
   passwordConfirmation = '';
+  passwordVisible = false;
+  confirmationVisible = false;
   saving = false;
 
   constructor(

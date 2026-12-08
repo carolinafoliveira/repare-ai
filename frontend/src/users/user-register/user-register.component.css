@@ -1,2 +1,209 @@
-/* A grade e o espaçamento do cadastro vêm das classes Bootstrap do template. */
-/* Estiliza o formulário de cadastro de contas. */
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--repare-dark-green);
+  font-family: var(--repare-body-font);
+  --register-border: #DDE1E5;
+  --register-muted: #525D57;
+  --register-invalid: #C55A64;
+}
+
+.register-brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.5rem 1rem;
+  background: var(--repare-white);
+  box-shadow: 0 2px 12px rgb(25 43 37 / 7%);
+  font: 700 clamp(1.25rem, 4vw, 1.5rem) var(--repare-heading-font);
+}
+
+.register-brand img {
+  width: clamp(2.5rem, 9vw, 3.5rem);
+  height: auto;
+}
+
+.brand-accent {
+  color: var(--repare-purple);
+}
+
+.register-page {
+  flex: 1;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--repare-content-gutter);
+  background: var(--repare-off-white);
+}
+
+.register-page::before {
+  box-shadow: 0 0.875rem 0 rgba(var(--repare-lime-rgb), 0.48);
+}
+
+.register-content {
+  max-width: 58rem;
+  margin-inline: auto;
+}
+
+.register-intro {
+  margin-bottom: 1.125rem;
+}
+
+.register-title {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.register-title h1 {
+  margin: 0;
+  font: 700 clamp(1.75rem, 5vw, 2.5rem) var(--repare-heading-font);
+}
+
+.register-title h1::after {
+  display: block;
+  width: 2.5rem;
+  height: 0.25rem;
+  margin-top: 0.375rem;
+  border-radius: 1rem;
+  background: var(--repare-purple);
+  content: '';
+}
+
+.register-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: clamp(2.5rem, 10vw, 3.25rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--repare-soft-purple);
+  color: var(--repare-purple);
+  font-size: 1.375rem;
+}
+
+.register-intro p {
+  margin: 0.65rem 0 0;
+  color: var(--register-muted);
+  font-size: 0.9375rem;
+}
+
+.register-card {
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 1.5rem;
+  background: var(--repare-white);
+  box-shadow: 0 8px 28px rgb(25 43 37 / 8%);
+}
+
+.register-card label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.register-card label .bi {
+  margin-inline-end: 0.25rem;
+}
+
+.field-hint {
+  color: var(--register-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.register-card .form-control,
+.register-card .form-select {
+  min-height: 44px;
+  min-width: 0;
+  border-color: var(--register-border);
+  border-radius: 0.75rem;
+  background-color: var(--repare-white);
+}
+
+.register-card .form-control::placeholder,
+.register-card .form-select:invalid {
+  color: var(--register-muted);
+}
+
+.register-card .form-select option {
+  color: var(--repare-dark-green);
+}
+
+.register-card :is(.form-control, .form-select):focus {
+  border-color: var(--repare-purple);
+}
+
+.register-card :is(.form-control, .form-select).ng-touched.ng-invalid,
+.register-card .form-control.is-invalid {
+  border-color: var(--register-invalid);
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control,
+.password-field .form-control.is-invalid {
+  padding-inline-end: 3rem;
+  background-image: none;
+}
+
+.password-toggle {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  width: 2.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: inherit;
+}
+
+.password-toggle:hover {
+  background: var(--repare-soft-green);
+}
+
+.register-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.register-actions .btn {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: min(100%, 140px);
+  min-height: 48px;
+  border: 2px solid var(--bs-btn-border-color);
+  border-radius: 1.25rem;
+  font-weight: 700;
+  transition: background-color 250ms ease, border-color 250ms ease;
+}
+
+.register-cancel {
+  --bs-btn-color: var(--repare-purple);
+  --bs-btn-border-color: var(--repare-purple);
+  --bs-btn-hover-color: var(--repare-purple);
+  --bs-btn-hover-bg: var(--repare-soft-purple);
+  --bs-btn-hover-border-color: var(--repare-purple);
+  --bs-btn-active-color: var(--repare-purple);
+  --bs-btn-active-bg: var(--repare-soft-purple);
+  --bs-btn-active-border-color: var(--repare-purple);
+}
+
+.register-card :is(button, a):focus-visible {
+  outline: 2px solid var(--repare-purple);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-actions .btn {
+    transition: none;
+  }
+}

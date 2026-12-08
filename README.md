@@ -10,15 +10,15 @@ Quem precisa ajustar uma roupa, recuperar um calçado ou consertar um móvel ou 
 
 O Repara Aí aproximará moradores de Campos do Jordão dos prestadores que oferecem esses serviços na cidade. A proposta busca prolongar a vida útil dos produtos, dar visibilidade aos profissionais locais e fortalecer a economia regional.
 
-## Como a aplicação funcionará
+## Como a aplicação funciona
 
-1. O morador fará login e abrirá uma solicitação com o nome do item, a categoria e a descrição do problema.
-2. O morador poderá consultar, editar e excluir suas próprias solicitações.
-3. Em uma etapa posterior, o morador poderá anexar uma foto do item para ajudar na avaliação do conserto.
+1. O morador faz login e abre uma solicitação com o nome do item, a categoria e a descrição do problema. Também pode anexar fotos para complementar a descrição.
+2. Em **Minhas solicitações**, o morador consulta os próprios pedidos, filtra por categoria e período e visualiza as fotos anexadas.
+3. A API oferece operações de edição e exclusão. As telas correspondentes ficam para WEB3.
 
-## Tecnologias previstas
+## Tecnologias
 
-A interface será desenvolvida em **Angular** e se comunicará com uma API em **Spring Boot**. A API usa o token **JWT** para identificar o morador que registra uma solicitação.
+A interface usa **Angular** com **Bootstrap 5** e se comunica com uma API em **Spring Boot**. A API usa o token **JWT** para identificar o morador autenticado.
 
 O backend Spring Boot está em [`backend/`](./backend/README.md). Ele oferece cadastro de usuários, login JWT, controle de permissões, validação, migração MySQL com Flyway e senhas armazenadas com BCrypt. A API protege as consultas de usuários e não cria uma conta administrativa ou credenciais padrão.
 
@@ -50,6 +50,12 @@ A interface abre em `http://localhost:4200` e usa a API em `http://localhost:808
 
 Um morador pode abrir várias solicitações. Cada `RepairRequest` pertence a um único usuário, em um relacionamento `@ManyToOne`.
 
-## Tópico de pesquisa
+## Tópico de pesquisa — Upload de arquivos
 
-O projeto investigará como receber uma imagem enviada pelo morador e vinculá-la à solicitação de conserto. A foto será opcional e complementará a descrição do problema, permitindo que o prestador veja o estado do item ao avaliar o pedido.
+Em **Nova solicitação**, o morador pode anexar até cinco fotos opcionais nos formatos JPEG, PNG ou WebP, com até 2 MB por arquivo.
+
+- Sem fotos, o Angular envia os dados da solicitação em JSON. Com fotos, usa `FormData` para enviar uma requisição `multipart/form-data` para `POST /api/repair-requests`, com os dados em uma parte JSON e os arquivos em partes separadas.
+- O Spring Boot valida os anexos e guarda os bytes, o tipo e a posição de cada imagem na tabela `repair_request_photos` do MySQL, vinculada à solicitação.
+- Em **Minhas solicitações**, o botão **Ver fotos** consulta `GET /api/repair-requests/{id}/photos` e exibe as imagens do pedido. A API restringe a consulta ao morador que criou a solicitação.
+
+Para demonstrar, entre como morador, cadastre uma solicitação com uma foto e abra **Ver fotos** na lista. Para mostrar a validação de tamanho, selecione um arquivo com mais de 2 MB e confira a mensagem do formulário.
